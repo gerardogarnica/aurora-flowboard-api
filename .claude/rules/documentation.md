@@ -10,19 +10,28 @@ paths:
 | Folder | Holds | File name |
 |---|---|---|
 | `docs/product/` | PRD and product requirements | `<topic>.md` (e.g. `flowboard-prd.md`) |
-| `docs/backlog/` | Backlog features: problem, value, scope, candidate stories | `YYYY-MM-DD-<topic>-feature.md` |
-| `docs/stories/` | User stories with acceptance criteria | `YYYY-MM-DD-<topic>-story.md` |
+| `docs/features/YYYY-###-<topic>/` | One folder per backlog feature, holding its whole chain | see below |
+| `docs/changes/YYYY-MM-DD-<topic>/` | One folder per piece of work with no feature: a standalone story, a `review-fix` item, a technical change with a spec | `story.md`, `design.md`, `plan.md` |
 | `docs/architecture/` | Architecture references and templates | `<topic>.md` |
 | `docs/architecture/adr/` | Architecture decision records | `NNNN-<topic>.md` (4-digit sequence) |
-| `docs/specs/` | Design specs, one per feature or fix | `YYYY-MM-DD-<topic>-design.md` |
-| `docs/plans/` | Implementation plans, one per spec | `YYYY-MM-DD-<topic>-plan.md` (same date and topic as its spec) |
+| `docs/specs/`, `docs/plans/` | **Frozen history**: specs and plans written before feature folders existed. Never add documents here | `YYYY-MM-DD-<topic>-design.md` / `-plan.md` |
 | `docs/reviews/` | Code reviews, gap analyses and remediation plans | `<topic>.md` |
 | `docs/templates/` | Templates for the documents above | — |
 
-- `<topic>` is lowercase kebab-case in English (`refresh-token-hardening`), matching branch names.
-- Never write specs or plans to `docs/superpowers/` (the old default of the superpowers plugin, no longer used in this repo).
+Inside a feature folder, flat (no subfolders):
+
+| File | Holds |
+|---|---|
+| `feature.md` | The feature: problem, value, scope, candidate stories |
+| `<topic>.story.md` → `FLW-NN-<topic>.story.md` | A user story. It is created without a code and renamed with its work item code once the user creates it in Flowboard |
+| `<topic>.design.md` | A design spec. One spec may cover several stories of the feature |
+| `<topic>.plan.md` | The implementation plan of the spec with the same `<topic>` |
+
+- `<topic>` is lowercase kebab-case in English (`refresh-token-hardening`), matching branch names. Inside a feature folder it can drop what the folder already says (`description-markdown`, not `work-item-description-markdown`).
+- **Feature folder number** (`YYYY-###`): the year the feature is created and a 3-digit sequence that restarts every year (`2026-001`, `2026-002`…). The `backlog` skill takes the highest number of that year in `docs/features/` plus one. Two branches can pick the same number: the one merged later renumbers its folder and fixes the links before merging.
+- A story that moves to another feature moves to that feature's folder; a standalone story that joins a feature moves from `docs/changes/` to the feature folder.
 - When a document moves, update the links in the documents that are still live (headers, indexes, skills). Steps inside plans that were already executed are a historical record: leave them alone.
-- Keep `docs/README.md` (the index) in sync when adding, moving or retiring a document.
+- Keep `docs/README.md` (the index) in sync. It lists **one row per feature folder** and **one row per change folder**, never one row per document: the folder groups the stories, spec and plan, and `feature.md` lists its stories.
 
 ## Language
 
@@ -37,7 +46,7 @@ Every feature, story, spec, plan and ADR starts with this header right after the
 **Estado:** Borrador
 **Tickets:** FLW-35, I5
 **Rama:** `fix/last-administrator-guard` · **PR:** #34
-**Plan:** `docs/plans/...`      ← in a spec (a plan has **Spec:**, an ADR has **Relacionado:**)
+**Plan:** `docs/features/.../<topic>.plan.md`      ← in a spec (a plan has **Spec:**, an ADR has **Relacionado:**)
 ```
 
 A feature and a story have no **Rama:** (they precede any branch) and replace the last lines:
@@ -57,6 +66,8 @@ A feature and a story have no **Rama:** (they precede any branch) and replace th
 | `Obsoleto` | Replaced or abandoned; add a line saying why and what replaces it |
 
 For a feature, `Aprobado` means prioritized and ready for stories, and `Implementado` means all its stories are. For a story, `Implementado` means its spec (or bounded change) is merged.
+
+Paths in headers are repo-relative (`docs/features/2026-001-work-item-markdown/FLW-32-description-markdown.story.md`), even between documents of the same folder.
 
 ## Content
 

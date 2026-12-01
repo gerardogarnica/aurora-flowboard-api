@@ -7,11 +7,10 @@ Las convenciones completas (nombres, encabezado, estados, idioma) están en `.cl
 | Carpeta | Contenido |
 |---|---|
 | `product/` | Requisitos de producto |
-| `backlog/` | Features del backlog: `YYYY-MM-DD-<tema>-feature.md` |
-| `stories/` | Historias de usuario: `YYYY-MM-DD-<tema>-story.md` |
+| `features/YYYY-###-<tema>/` | Una carpeta por feature con toda su cadena: `feature.md`, `FLW-NN-<tema>.story.md`, `<tema>.design.md`, `<tema>.plan.md` |
+| `changes/YYYY-MM-DD-<tema>/` | Una carpeta por trabajo sin feature (historia suelta, `review-fix`, cambio técnico): `story.md`, `design.md`, `plan.md` |
 | `architecture/` | Referencias de arquitectura y ADRs (`adr/NNNN-<tema>.md`) |
-| `specs/` | Specs de diseño: `YYYY-MM-DD-<tema>-design.md` |
-| `plans/` | Planes de implementación: `YYYY-MM-DD-<tema>-plan.md` |
+| `specs/`, `plans/` | Histórico congelado: specs y planes anteriores a las carpetas por feature |
 | `reviews/` | Revisiones, análisis de gaps y planes de remediación |
 | `templates/` | Plantillas de feature, historia, spec, plan y ADR |
 
@@ -31,15 +30,22 @@ La cadena es `feature → historia → spec → plan`. Cada eslabón es opcional
 
 ### Features
 
-| Fecha | Tema | Estado | Milestone | Feature | Historias |
+Una fila por carpeta de feature. Sus historias, spec y plan están dentro de la carpeta y `feature.md` lista las historias.
+
+| Nº | Tema | Estado | Milestone | Tickets | Feature |
 |---|---|---|---|---|---|
+| 2026-001 | Formato enriquecido en work items | Aprobado | Formato enriquecido en work items | FLW-32, FLW-58, FLW-59 | [feature](features/2026-001-work-item-markdown/feature.md) |
 
-### Historias
+### Cambios sin feature
 
-| Fecha | Tema | Estado | Ticket | Historia | Spec |
-|---|---|---|---|---|---|
+Una fila por carpeta de `changes/`.
 
-### Specs y planes
+| Fecha | Tema | Estado | Tickets | Carpeta |
+|---|---|---|---|---|
+
+### Specs y planes (histórico)
+
+Anteriores a las carpetas por feature. No se añaden documentos aquí.
 
 | Fecha | Tema | Estado | Spec | Plan |
 |---|---|---|---|---|
