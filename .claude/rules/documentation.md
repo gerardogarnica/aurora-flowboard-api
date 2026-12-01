@@ -14,7 +14,6 @@ paths:
 | `docs/changes/YYYY-MM-DD-<topic>/` | One folder per piece of work with no feature: a standalone story, a `review-fix` item, a technical change with a spec | `story.md`, `design.md`, `plan.md` |
 | `docs/architecture/` | Architecture references and templates | `<topic>.md` |
 | `docs/architecture/adr/` | Architecture decision records | `NNNN-<topic>.md` (4-digit sequence) |
-| `docs/specs/`, `docs/plans/` | **Frozen history**: specs and plans written before feature folders existed. Never add documents here | `YYYY-MM-DD-<topic>-design.md` / `-plan.md` |
 | `docs/reviews/` | Code reviews, gap analyses and remediation plans | `<topic>.md` |
 | `docs/templates/` | Templates for the documents above | — |
 
@@ -30,7 +29,7 @@ Inside a feature folder, flat (no subfolders):
 - `<topic>` is lowercase kebab-case in English (`refresh-token-hardening`), matching branch names. Inside a feature folder it can drop what the folder already says (`description-markdown`, not `work-item-description-markdown`).
 - **Feature folder number** (`YYYY-###`): the year the feature is created and a 3-digit sequence that restarts every year (`2026-001`, `2026-002`…). The `backlog` skill takes the highest number of that year in `docs/features/` plus one. Two branches can pick the same number: the one merged later renumbers its folder and fixes the links before merging.
 - A story that moves to another feature moves to that feature's folder; a standalone story that joins a feature moves from `docs/changes/` to the feature folder.
-- When a document moves, update the links in the documents that are still live (headers, indexes, skills). Steps inside plans that were already executed are a historical record: leave them alone.
+- When a document moves, update the links in the documents that are still live (headers, indexes, skills). Steps inside plans that were already executed are a historical record: leave them alone. That is why the change folders up to `2026-11-07-dashboard`, moved from the old `docs/specs/` and `docs/plans/`, still name those old paths inside their steps.
 - Keep `docs/README.md` (the index) in sync. It lists **one row per feature folder** and **one row per change folder**, never one row per document: the folder groups the stories, spec and plan, and `feature.md` lists its stories.
 
 ## Language

@@ -8,7 +8,7 @@ paths:
 
 # Dashboard
 
-Spec: `docs/specs/2026-11-07-dashboard-design.md` (definitions in section 2).
+Spec: `docs/changes/2026-11-07-dashboard/design.md` (definitions in section 2).
 
 ## One project set: my active projects
 

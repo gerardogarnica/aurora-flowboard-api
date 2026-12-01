@@ -32,7 +32,7 @@ Objetivo de este paso: terminar con un **encargo** que use el resto de la skill:
 3. Verifica en el código cada entrada de `where`. Las líneas son de la revisión sobre `44f0f22` y pueden haber cambiado; si el problema ya no existe, dilo y propón marcarlo como `dismissed`.
 4. Lo que el plan asigna a otros puntos (p. ej. la concurrencia a I9) queda fuera de alcance; anótalo con su ID.
 5. Lee las rules de `.claude/rules/` que toquen las áreas afectadas.
-6. **Retomar:** busca en `docs/changes/*/` (y en el histórico de `docs/specs/` y `docs/plans/`) documentos cuyo `**Tickets:**` incluya estos IDs. Si existen, no empieces de cero; dile al usuario dónde se quedó y sigue desde ahí:
+6. **Retomar:** busca en `docs/changes/*/` documentos cuyo `**Tickets:**` incluya estos IDs. Si existen, no empieces de cero; dile al usuario dónde se quedó y sigue desde ahí:
    - spec en `Borrador` → retoma la skill `spec` en su revisión;
    - spec `Aprobado` sin plan, o plan en `Borrador` → `write-plan`;
    - plan `Aprobado` con tareas sin marcar → ofrece `execute-plan` (paso 4);

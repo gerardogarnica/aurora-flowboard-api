@@ -16,7 +16,7 @@ Habla con el usuario en español. Sigue `.claude/rules/documentation.md` (estruc
 
 - Lee lo que trae el encargo y lo que lo rodea:
   - el PRD (`docs/product/`);
-  - specs relacionadas (`docs/features/*/*.design.md`, `docs/changes/*/design.md` y el histórico de `docs/specs/`);
+  - specs relacionadas (`docs/features/*/*.design.md`, `docs/changes/*/design.md`);
   - el código afectado y las rules de `.claude/rules/` de esas áreas.
 - **Si el encargo es una historia** (`docs/features/.../*.story.md` o `docs/changes/.../story.md`): léela, y también su feature si tiene uno.
   - Su "Como… quiero… para…" responde la pregunta de propósito: no la repitas.

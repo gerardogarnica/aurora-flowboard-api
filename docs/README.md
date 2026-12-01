@@ -10,7 +10,6 @@ Las convenciones completas (nombres, encabezado, estados, idioma) están en `.cl
 | `features/YYYY-###-<tema>/` | Una carpeta por feature con toda su cadena: `feature.md`, `FLW-NN-<tema>.story.md`, `<tema>.design.md`, `<tema>.plan.md` |
 | `changes/YYYY-MM-DD-<tema>/` | Una carpeta por trabajo sin feature (historia suelta, `review-fix`, cambio técnico): `story.md`, `design.md`, `plan.md` |
 | `architecture/` | Referencias de arquitectura y ADRs (`adr/NNNN-<tema>.md`) |
-| `specs/`, `plans/` | Histórico congelado: specs y planes anteriores a las carpetas por feature |
 | `reviews/` | Revisiones, análisis de gaps y planes de remediación |
 | `templates/` | Plantillas de feature, historia, spec, plan y ADR |
 
@@ -42,17 +41,10 @@ Una fila por carpeta de `changes/`.
 
 | Fecha | Tema | Estado | Tickets | Carpeta |
 |---|---|---|---|---|
-
-### Specs y planes (histórico)
-
-Anteriores a las carpetas por feature. No se añaden documentos aquí.
-
-| Fecha | Tema | Estado | Spec | Plan |
-|---|---|---|---|---|
-| 2026-08-22 | Actualización por campo de work items | Implementado | [spec](specs/2026-08-22-work-item-field-updates-design.md) | [plan](plans/2026-08-22-work-item-field-updates-plan.md) |
-| 2026-10-07 | Endurecimiento de refresh tokens (I3, I4, M11) | Implementado | [spec](specs/2026-10-07-refresh-token-hardening-design.md) | [plan](plans/2026-10-07-refresh-token-hardening-plan.md) |
-| 2026-10-16 | Concurrencia optimista y conflictos de persistencia (I9) | Implementado | [spec](specs/2026-10-16-optimistic-concurrency-design.md) | [plan](plans/2026-10-16-optimistic-concurrency-plan.md) |
-| 2026-11-07 | Dashboard y búsqueda de work items | Implementado | [spec](specs/2026-11-07-dashboard-design.md) | [plan](plans/2026-11-07-dashboard-plan.md) |
+| 2026-08-22 | Actualización por campo de work items | Implementado | — | [2026-08-22-work-item-field-updates](changes/2026-08-22-work-item-field-updates/) |
+| 2026-10-07 | Endurecimiento de refresh tokens | Implementado | I3, I4, M11 | [2026-10-07-refresh-token-hardening](changes/2026-10-07-refresh-token-hardening/) |
+| 2026-10-16 | Concurrencia optimista y conflictos de persistencia | Implementado | I9 | [2026-10-16-optimistic-concurrency](changes/2026-10-16-optimistic-concurrency/) |
+| 2026-11-07 | Dashboard y búsqueda de work items | Implementado | — | [2026-11-07-dashboard](changes/2026-11-07-dashboard/) |
 
 ### Revisiones
 - [Plan de ramas para las correcciones de la revisión](reviews/review-remediation-plan.md)
