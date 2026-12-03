@@ -26,6 +26,7 @@ La cadena es `feature → historia → spec → plan`. Cada eslabón es opcional
 - [.NET Clean Architecture — plantilla de arranque](architecture/clean-architecture-template.md)
 - ADRs:
   - [0001 — Concurrencia optimista con `xmin`, SSI y traducción en el pipeline](architecture/adr/0001-optimistic-concurrency.md)
+  - [0002 — El texto enriquecido se guarda tal cual y lo sanea quien lo renderiza](architecture/adr/0002-rich-text-stored-raw.md)
 
 ### Features
 
