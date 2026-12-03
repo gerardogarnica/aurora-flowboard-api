@@ -800,7 +800,7 @@ Application no cambia código de producción: los validadores usan las constante
 **Ficheros:**
 - Modificar: `.claude/rules/work-items.md`, `.claude/rules/domain-model.md`
 
-- [ ] **Paso 1: `.claude/rules/work-items.md`.** Añadir al final del fichero:
+- [x] **Paso 1: `.claude/rules/work-items.md`.** Añadir al final del fichero:
 
   ```markdown
   ## Rich text fields (Markdown)
@@ -814,7 +814,7 @@ Application no cambia código de producción: los validadores usan las constante
   - A new rich-text field follows the same rules.
   ```
 
-- [ ] **Paso 2: `.claude/rules/domain-model.md`.** En la sección "Enums live in their owning aggregate folder", sustituir la frase:
+- [x] **Paso 2: `.claude/rules/domain-model.md`.** En la sección "Enums live in their owning aggregate folder", sustituir la frase:
 
   ```markdown
   `Shared/` is only for truly cross-aggregate value objects (`Email`, `Color`).
@@ -826,9 +826,9 @@ Application no cambia código de producción: los validadores usan las constante
   `Shared/` is only for truly cross-aggregate value objects (`Email`, `Color`) and for `internal` stateless helpers used by several aggregates (`RichText`, see `work-items.md`). A public static class there must still be an `{X}Errors` catalog (`Errors_Should_BeStaticAndHaveErrorsSuffix`).
   ```
 
-- [ ] **Paso 3: Comprobar.** `grep -n "RichText" .claude/rules/work-items.md .claude/rules/domain-model.md` muestra las dos referencias nuevas.
+- [x] **Paso 3: Comprobar.** `grep -n "RichText" .claude/rules/work-items.md .claude/rules/domain-model.md` muestra las dos referencias nuevas.
 
-- [ ] **Paso 4: Commit.** `Document rich text fields in the work item and domain model rules`, con `.claude/rules/work-items.md`, `.claude/rules/domain-model.md` y este plan.
+- [x] **Paso 4: Commit.** `Document rich text fields in the work item and domain model rules`, con `.claude/rules/work-items.md`, `.claude/rules/domain-model.md` y este plan.
 
 ## Verificación final
 

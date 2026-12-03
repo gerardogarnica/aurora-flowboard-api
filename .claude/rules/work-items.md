@@ -66,3 +66,13 @@ Every command that mutates an existing work item derives from `WorkItemFieldUpda
 - **Any new work item mutation goes through `EnsureCanBeModifiedBy`.**
 - `AddComment` deliberately uses the role-agnostic `EnsureCanParticipate`: it is a product decision that a Viewer may comment (and edit/remove their own comments) — don't "fix" it to `EnsureCanBeModifiedBy`.
 - Accepted as-is: a member removed and re-added as Viewer keeps any existing assignments.
+
+## Rich text fields (Markdown)
+
+`WorkItem.Description` and `Comment.Content` hold GitHub Flavored Markdown with embedded HTML (FLW-32, FLW-58). Decision record: `docs/architecture/adr/0002-rich-text-stored-raw.md`.
+
+- The API stores and returns the text as written. It never renders it, sanitizes it or validates it as Markdown. Whoever displays it renders it with hard line breaks and sanitizes the resulting HTML with an allowlist; that is the client's job, not the API's.
+- Normalize with `RichText.Normalize` (`Domain/Shared/`), never `Trim()`: it drops the leading blank lines and the trailing whitespace but keeps the indentation of the first line, which may be an indented code block. Check the length on the raw input, before normalizing.
+- The limits come from the constants: `WorkItem.MaxDescriptionLength` (20000; the description is only returned by `GET work-items/{code}`) and `Comment.MaxContentLength` (4000; comments are listed up to 100 per page, so weigh that before raising it). The domain and the validators both check them.
+- There is no format flag: pre-existing plain text is shown as Markdown too.
+- A new rich-text field follows the same rules.
