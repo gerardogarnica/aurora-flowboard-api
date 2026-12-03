@@ -347,7 +347,7 @@
 
 `WorkItemConfiguration` ya usa `HasMaxLength(WorkItem.MaxDescriptionLength)`, así que el modelo cambió en la tarea 1 y aquí solo se genera la migración. No hay test unitario: la comprobación es `has-pending-model-changes` y la verificación manual final.
 
-- [ ] **Paso 1: Comprobar que hay cambios pendientes** (el equivalente al RED):
+- [x] **Paso 1: Comprobar que hay cambios pendientes** (el equivalente al RED):
 
   ```bash
   dotnet build "Aurora Flowboard.slnx"
@@ -356,13 +356,13 @@
 
   Esperado: indica que **hay** cambios pendientes en el modelo.
 
-- [ ] **Paso 2: Generar la migración.**
+- [x] **Paso 2: Generar la migración.**
 
   ```bash
   dotnet ef migrations add IncreaseWorkItemDescriptionLength --project src/Aurora.Flowboard.Infrastructure --startup-project src/Aurora.Flowboard.Api
   ```
 
-- [ ] **Paso 3: Revisar lo generado.** `Up` debe contener **solo** esto, y `Down` lo mismo con los tipos y longitudes invertidos (`20000` → `4000`):
+- [x] **Paso 3: Revisar lo generado.** `Up` debe contener **solo** esto, y `Down` lo mismo con los tipos y longitudes invertidos (`20000` → `4000`):
 
   ```csharp
   migrationBuilder.AlterColumn<string>(
@@ -382,7 +382,7 @@
   - El `Down` no se edita. Si alguna descripción ya supera 4000 caracteres, PostgreSQL lo rechaza con *value too long* y no se pierden datos (spec, sección 8).
   - El snapshot debe mostrar `HasMaxLength(20000)` y `character varying(20000)` en `Description` de `WorkItem`.
 
-- [ ] **Paso 4: Comprobar que ya no hay cambios pendientes.**
+- [x] **Paso 4: Comprobar que ya no hay cambios pendientes.**
 
   ```bash
   dotnet build src/Aurora.Flowboard.Infrastructure/Aurora.Flowboard.Infrastructure.csproj
@@ -392,7 +392,7 @@
 
   Esperado: *No changes have been made to the model since the last migration.*
 
-- [ ] **Paso 5: Commit.** `Widen work item descriptions to 20000 characters`, con los dos ficheros de la migración, `ApplicationDbContextModelSnapshot.cs` y este plan.
+- [x] **Paso 5: Commit.** `Widen work item descriptions to 20000 characters`, con los dos ficheros de la migración, `ApplicationDbContextModelSnapshot.cs` y este plan.
 
 ### Tarea 3: Normalización y longitud de los comentarios en el dominio
 
