@@ -9,7 +9,7 @@ namespace Aurora.Flowboard.Domain.WorkItems;
 public sealed class WorkItem : BaseEntity
 {
     public const int MaxTitleLength = 200;
-    public const int MaxDescriptionLength = 4000;
+    public const int MaxDescriptionLength = 20000;
     public const int MaxCodeLength = 20;
 
     // An open, in-flight work item is stalled from this many whole days in its current state.
@@ -195,7 +195,7 @@ public sealed class WorkItem : BaseEntity
             Guid.NewGuid(),
             code,
             title.Trim(),
-            description?.Trim(),
+            RichText.Normalize(description),
             type,
             priority,
             project.Id,
@@ -287,14 +287,14 @@ public sealed class WorkItem : BaseEntity
             return guardResult;
         }
 
-        string? trimmedDescription = description?.Trim();
+        string? normalizedDescription = RichText.Normalize(description);
 
-        if (trimmedDescription == Description)
+        if (normalizedDescription == Description)
         {
             return Result.Ok();
         }
 
-        Description = trimmedDescription;
+        Description = normalizedDescription;
         UpdatedOnUtc = updatedOnUtc;
 
         _changeLogs.Add(WorkItemChangeLog.Create(this, changedBy, WorkItemChangeType.DescriptionUpdated, null, updatedOnUtc));

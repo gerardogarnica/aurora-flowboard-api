@@ -64,7 +64,7 @@
 - Modificar: `src/Aurora.Flowboard.Domain/WorkItems/WorkItem.cs`, `src/Aurora.Flowboard.Domain/WorkItems/WorkItemErrors.cs`
 - Test: `test/Aurora.Flowboard.Domain.UnitTests/WorkItems/WorkItemData.cs`, `test/Aurora.Flowboard.Domain.UnitTests/WorkItems/WorkItemTests.cs`
 
-- [ ] **Paso 1: Escribir los tests que fallan.**
+- [x] **Paso 1: Escribir los tests que fallan.**
 
   En `WorkItemData.cs`, añadir después de `Description`:
 
@@ -239,7 +239,7 @@
   }
   ```
 
-- [ ] **Paso 2: Verlos fallar.**
+- [x] **Paso 2: Verlos fallar.**
 
   ```bash
   dotnet build test/Aurora.Flowboard.Domain.UnitTests/Aurora.Flowboard.Domain.UnitTests.csproj
@@ -253,7 +253,7 @@
 
   Los demás pasan, porque cubren comportamiento que ya existe. Si falla otro test, para.
 
-- [ ] **Paso 3: Implementar.**
+- [x] **Paso 3: Implementar.**
 
   Crear `src/Aurora.Flowboard.Domain/Shared/RichText.cs`:
 
@@ -323,13 +323,13 @@
 
   `Aurora.Flowboard.Domain.Shared` ya es un `global using` del proyecto Domain, así que `WorkItem.cs` no necesita un `using` nuevo.
 
-- [ ] **Paso 4: Verlos pasar.** Repetir los comandos del paso 2: todos en verde. Después, la clase `ViewerRole` completa para confirmar que `Should_FailUpdateDescription_When_ChangedByIsViewer` sigue en verde:
+- [x] **Paso 4: Verlos pasar.** Repetir los comandos del paso 2: todos en verde. Después, la clase `ViewerRole` completa para confirmar que `Should_FailUpdateDescription_When_ChangedByIsViewer` sigue en verde:
 
   ```bash
   ./test/Aurora.Flowboard.Domain.UnitTests/bin/Debug/net10.0/Aurora.Flowboard.Domain.UnitTests.exe -class "Aurora.Flowboard.Domain.UnitTests.WorkItems.WorkItemTests+ViewerRole"
   ```
 
-- [ ] **Paso 5: Commit.** `Keep Markdown indentation and raise the work item description limit`, con:
+- [x] **Paso 5: Commit.** `Keep Markdown indentation and raise the work item description limit`, con:
   - `src/Aurora.Flowboard.Domain/Shared/RichText.cs`
   - `src/Aurora.Flowboard.Domain/WorkItems/WorkItem.cs`
   - `src/Aurora.Flowboard.Domain/WorkItems/WorkItemErrors.cs`

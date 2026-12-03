@@ -16,7 +16,7 @@ public static class WorkItemErrors
 
     public static readonly BaseError DescriptionTooLong = BaseError.Validation(
         "WorkItem.DescriptionTooLong",
-        "Work item description cannot exceed 4000 characters");
+        $"Work item description cannot exceed {WorkItem.MaxDescriptionLength} characters");
 
     public static readonly BaseError EstimatedPointsInvalid = BaseError.Validation(
         "WorkItem.EstimatedPointsInvalid",
