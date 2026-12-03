@@ -4,7 +4,7 @@
 **Estado:** Implementado
 **Tickets:** —
 **Rama:** `feature/milestones-components` · **PR:** #3
-**Plan:** `docs/plans/2026-08-22-work-item-field-updates-plan.md`
+**Plan:** `docs/changes/2026-08-22-work-item-field-updates/plan.md`
 
 ## 1. Problem
 

@@ -4,7 +4,7 @@
 **Estado:** Borrador
 **Tickets:** —
 **Rama:** `<tipo>/<tema>` · **PR:** —
-**Spec:** `docs/specs/YYYY-MM-DD-<tema>-design.md`
+**Spec:** `docs/features/YYYY-###-<feature>/<tema>.design.md` o `docs/changes/YYYY-MM-DD-<tema>/design.md`
 
 **Objetivo:** una frase.
 
