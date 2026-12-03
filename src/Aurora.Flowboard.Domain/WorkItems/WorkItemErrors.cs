@@ -54,6 +54,10 @@ public static class WorkItemErrors
         "WorkItem.CommentContentRequired",
         "Comment content is required");
 
+    public static readonly BaseError CommentContentTooLong = BaseError.Validation(
+        "WorkItem.CommentContentTooLong",
+        $"Comment content cannot exceed {Comment.MaxContentLength} characters");
+
     public static readonly BaseError TimeEntryHoursInvalid = BaseError.Validation(
         "WorkItem.TimeEntryHoursInvalid",
         "Logged hours must be greater than zero");

@@ -2275,6 +2275,65 @@ public sealed class WorkItemTests
             result.IsSuccessful.Should().BeFalse();
             result.Error.Should().Be(ProjectErrors.OperationNotAllowedInCurrentStatus);
         }
+
+        [Fact]
+        public void Should_KeepMarkdownAndHtmlVerbatim_When_CommentAdded()
+        {
+            // Arrange
+            var (workItem, _, admin) = WorkItemData.GetWorkItemWithContext();
+
+            // Act
+            Result result = workItem.AddComment(admin, WorkItemData.MarkdownWithHtml, WorkItemData.CreatedOnUtc);
+
+            // Assert
+            result.IsSuccessful.Should().BeTrue();
+            workItem.Comments.Single().Content.Should().Be(WorkItemData.MarkdownWithHtml);
+        }
+
+        [Fact]
+        public void Should_RemoveLeadingBlankLinesAndTrailingWhitespace_When_CommentAdded()
+        {
+            // Arrange
+            var (workItem, _, admin) = WorkItemData.GetWorkItemWithContext();
+
+            // Act
+            workItem.AddComment(admin, "\n\n    int total = 1;\n\nDone  \n", WorkItemData.CreatedOnUtc);
+
+            // Assert
+            workItem.Comments.Single().Content.Should().Be("    int total = 1;\n\nDone");
+        }
+
+        [Fact]
+        public void Should_Fail_When_ContentExceedsMaxLength()
+        {
+            // Arrange
+            var (workItem, _, admin) = WorkItemData.GetWorkItemWithContext();
+            string longContent = new('A', Comment.MaxContentLength + 1);
+
+            // Act
+            Result result = workItem.AddComment(admin, longContent, WorkItemData.CreatedOnUtc);
+
+            // Assert
+            result.IsSuccessful.Should().BeFalse();
+            result.Error.Should().Be(WorkItemErrors.CommentContentTooLong);
+            workItem.Comments.Should().BeEmpty();
+            workItem.ChangeLogs.Should().NotContain(c => c.ChangeType == WorkItemChangeType.CommentAdded);
+        }
+
+        [Fact]
+        public void Should_AddComment_When_LengthIsExactlyMax()
+        {
+            // Arrange
+            var (workItem, _, admin) = WorkItemData.GetWorkItemWithContext();
+            string content = new('A', Comment.MaxContentLength);
+
+            // Act
+            Result result = workItem.AddComment(admin, content, WorkItemData.CreatedOnUtc);
+
+            // Assert
+            result.IsSuccessful.Should().BeTrue();
+            workItem.Comments.Single().Content.Should().Be(content);
+        }
     }
 
     public sealed class UpdateComment : BaseTest
@@ -2390,6 +2449,41 @@ public sealed class WorkItemTests
             // Assert
             result.IsSuccessful.Should().BeFalse();
             result.Error.Should().Be(ProjectErrors.OperationNotAllowedInCurrentStatus);
+        }
+
+        [Fact]
+        public void Should_KeepMarkdownAndHtmlVerbatim_When_CommentUpdated()
+        {
+            // Arrange
+            var (workItem, _, admin) = WorkItemData.GetWorkItemWithContext();
+            workItem.AddComment(admin, "Original content", WorkItemData.CreatedOnUtc);
+            Guid commentId = workItem.Comments.Single().Id;
+
+            // Act
+            Result result = workItem.UpdateComment(commentId, admin, WorkItemData.MarkdownWithHtml, WorkItemData.UpdatedOnUtc);
+
+            // Assert
+            result.IsSuccessful.Should().BeTrue();
+            workItem.Comments.Single().Content.Should().Be(WorkItemData.MarkdownWithHtml);
+        }
+
+        [Fact]
+        public void Should_Fail_When_ContentExceedsMaxLength()
+        {
+            // Arrange
+            var (workItem, _, admin) = WorkItemData.GetWorkItemWithContext();
+            workItem.AddComment(admin, "Original content", WorkItemData.CreatedOnUtc);
+            Guid commentId = workItem.Comments.Single().Id;
+            string longContent = new('A', Comment.MaxContentLength + 1);
+
+            // Act
+            Result result = workItem.UpdateComment(commentId, admin, longContent, WorkItemData.UpdatedOnUtc);
+
+            // Assert
+            result.IsSuccessful.Should().BeFalse();
+            result.Error.Should().Be(WorkItemErrors.CommentContentTooLong);
+            workItem.Comments.Single().Content.Should().Be("Original content");
+            workItem.ChangeLogs.Should().NotContain(c => c.ChangeType == WorkItemChangeType.CommentUpdated);
         }
     }
 

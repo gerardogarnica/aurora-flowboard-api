@@ -402,7 +402,7 @@
 - Modificar: `src/Aurora.Flowboard.Domain/WorkItems/Comment.cs`, `src/Aurora.Flowboard.Domain/WorkItems/WorkItemErrors.cs`
 - Test: `test/Aurora.Flowboard.Domain.UnitTests/WorkItems/WorkItemTests.cs`
 
-- [ ] **Paso 1: Escribir los tests que fallan.**
+- [x] **Paso 1: Escribir los tests que fallan.**
 
   Al final de la clase anidada `AddComment`:
 
@@ -506,7 +506,7 @@
   }
   ```
 
-- [ ] **Paso 2: Verlos fallar.**
+- [x] **Paso 2: Verlos fallar.**
 
   ```bash
   dotnet build test/Aurora.Flowboard.Domain.UnitTests/Aurora.Flowboard.Domain.UnitTests.csproj
@@ -533,7 +533,7 @@
 
   Los tests de texto sin cambios y de longitud máxima pasan, porque cubren comportamiento que ya existe. Si falla otro test, para.
 
-- [ ] **Paso 3: Implementar.** En `src/Aurora.Flowboard.Domain/WorkItems/Comment.cs`, sustituir `Create` y `UpdateContent` por:
+- [x] **Paso 3: Implementar.** En `src/Aurora.Flowboard.Domain/WorkItems/Comment.cs`, sustituir `Create` y `UpdateContent` por:
 
   ```csharp
   internal static Result<Comment> Create(WorkItem workItem, User author, string content, DateTime createdOnUtc)
@@ -577,13 +577,13 @@
 
   `RichText.Normalize` devuelve `string?` y solo devuelve `null` con una entrada `null`, cosa que la comprobación anterior descarta; por eso el `!`. Si el analizador rechaza el operador `!`, la alternativa mínima es `RichText.Normalize(content) ?? string.Empty`, anotada como desviación.
 
-- [ ] **Paso 4: Verlos pasar.** Repetir el build y el comando del paso 2: todos en verde. Después la clase `ViewerRole`, para confirmar que `Should_AddComment_When_AuthorIsViewer` y `Should_UpdateAndRemoveOwnComment_When_AuthorIsViewer` siguen en verde:
+- [x] **Paso 4: Verlos pasar.** Repetir el build y el comando del paso 2: todos en verde. Después la clase `ViewerRole`, para confirmar que `Should_AddComment_When_AuthorIsViewer` y `Should_UpdateAndRemoveOwnComment_When_AuthorIsViewer` siguen en verde:
 
   ```bash
   ./test/Aurora.Flowboard.Domain.UnitTests/bin/Debug/net10.0/Aurora.Flowboard.Domain.UnitTests.exe -class "Aurora.Flowboard.Domain.UnitTests.WorkItems.WorkItemTests+ViewerRole"
   ```
 
-- [ ] **Paso 5: Commit.** `Normalize comment Markdown and enforce its length in the domain`, con `src/Aurora.Flowboard.Domain/WorkItems/Comment.cs`, `src/Aurora.Flowboard.Domain/WorkItems/WorkItemErrors.cs`, `test/Aurora.Flowboard.Domain.UnitTests/WorkItems/WorkItemTests.cs` y este plan.
+- [x] **Paso 5: Commit.** `Normalize comment Markdown and enforce its length in the domain`, con `src/Aurora.Flowboard.Domain/WorkItems/Comment.cs`, `src/Aurora.Flowboard.Domain/WorkItems/WorkItemErrors.cs`, `test/Aurora.Flowboard.Domain.UnitTests/WorkItems/WorkItemTests.cs` y este plan.
 
 ### Tarea 4: Tests de Application sobre límites y permisos
 
