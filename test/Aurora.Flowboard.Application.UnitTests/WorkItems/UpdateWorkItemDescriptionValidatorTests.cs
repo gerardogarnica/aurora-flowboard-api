@@ -1,3 +1,5 @@
+using System.Globalization;
+
 namespace Aurora.Flowboard.Application.UnitTests.WorkItems;
 
 public sealed class UpdateWorkItemDescriptionValidatorTests
@@ -43,5 +45,28 @@ public sealed class UpdateWorkItemDescriptionValidatorTests
         var result = _validator.Validate(command);
 
         result.IsValid.Should().BeFalse();
+    }
+
+    [Fact]
+    public void Should_Pass_When_DescriptionHasMaxLength()
+    {
+        string description = new('A', WorkItem.MaxDescriptionLength);
+        UpdateWorkItemDescriptionCommand command = new(Guid.NewGuid(), description);
+
+        var result = _validator.Validate(command);
+
+        result.IsValid.Should().BeTrue();
+    }
+
+    [Fact]
+    public void Should_IncludeMaxLengthInMessage_When_DescriptionExceedsMaxLength()
+    {
+        string longDescription = new('A', WorkItem.MaxDescriptionLength + 1);
+        UpdateWorkItemDescriptionCommand command = new(Guid.NewGuid(), longDescription);
+
+        var result = _validator.Validate(command);
+
+        result.Errors.Should().ContainSingle()
+            .Which.ErrorMessage.Should().Contain(WorkItem.MaxDescriptionLength.ToString(CultureInfo.InvariantCulture));
     }
 }

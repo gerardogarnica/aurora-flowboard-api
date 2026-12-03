@@ -141,4 +141,31 @@ public sealed class UpdateWorkItemDescriptionHandlerTests
         // Assert
         await _dbContext.DidNotReceive().SaveChangesAsync(Arg.Any<CancellationToken>());
     }
+
+    [Fact]
+    public async Task Should_ReturnForbiddenAndNotPersist_When_UserIsViewer()
+    {
+        // Arrange
+        User admin = WorkItemCommandData.GetAdmin();
+        WorkItem workItem = WorkItemCommandData.GetWorkItem(admin);
+        User viewer = WorkItemCommandData.GetAssignee();
+        workItem.Project.AddMember(viewer, ProjectRole.Viewer, admin, WorkItemCommandData.UtcNow);
+        _userContext.UserId.Returns(viewer.Id);
+        _dateTimeProvider.UtcNow.Returns(WorkItemCommandData.UtcNow);
+
+        _dbContext.Seed(c => c.WorkItems, workItem);
+        _dbContext.Seed(c => c.Users, viewer);
+
+        UpdateWorkItemDescriptionCommand command = new(workItem.Id, NewDescription);
+
+        // Act
+        Result result = await _handler.Handle(command, CancellationToken.None);
+
+        // Assert
+        result.IsSuccessful.Should().BeFalse();
+        result.Error.Should().Be(WorkItemErrors.ViewerCannotModify);
+        result.Error.ErrorType.Should().Be(BaseErrorType.Forbidden);
+        workItem.Description.Should().BeNull();
+        await _dbContext.DidNotReceive().SaveChangesAsync(Arg.Any<CancellationToken>());
+    }
 }

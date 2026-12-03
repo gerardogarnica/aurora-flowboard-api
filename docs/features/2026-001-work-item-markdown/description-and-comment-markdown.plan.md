@@ -594,7 +594,7 @@
 
 Application no cambia código de producción: los validadores usan las constantes del dominio y los 403 ya existen. **Estos tests cubren comportamiento que ya existe y deben pasar a la primera.** Si alguno falla, para: el spec suponía un comportamiento que no está. No hay paso RED ni de implementación.
 
-- [ ] **Paso 1: Escribir los tests.**
+- [x] **Paso 1: Escribir los tests.**
 
   En los **cuatro** ficheros de validadores, añadir `using System.Globalization;` como primera línea, antes de `namespace`.
 
@@ -782,7 +782,7 @@ Application no cambia código de producción: los validadores usan las constante
   }
   ```
 
-- [ ] **Paso 2: Verlos pasar.**
+- [x] **Paso 2: Verlos pasar.**
 
   ```bash
   dotnet build test/Aurora.Flowboard.Application.UnitTests/Aurora.Flowboard.Application.UnitTests.csproj
@@ -791,7 +791,7 @@ Application no cambia código de producción: los validadores usan las constante
 
   Todos en verde.
 
-- [ ] **Paso 3: Commit.** `Cover rich text limits and permissions in application tests`, con los seis ficheros de tests y este plan.
+- [x] **Paso 3: Commit.** `Cover rich text limits and permissions in application tests`, con los seis ficheros de tests y este plan.
 
 ### Tarea 5: Reglas de texto enriquecido
 
