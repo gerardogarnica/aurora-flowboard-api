@@ -2468,6 +2468,21 @@ public sealed class WorkItemTests
         }
 
         [Fact]
+        public void Should_NormalizeContent_When_CommentUpdated()
+        {
+            // Arrange
+            var (workItem, _, admin) = WorkItemData.GetWorkItemWithContext();
+            workItem.AddComment(admin, "Original content", WorkItemData.CreatedOnUtc);
+            Guid commentId = workItem.Comments.Single().Id;
+
+            // Act
+            workItem.UpdateComment(commentId, admin, "\n\n    int total = 1;\n\nDone  \n", WorkItemData.UpdatedOnUtc);
+
+            // Assert
+            workItem.Comments.Single().Content.Should().Be("    int total = 1;\n\nDone");
+        }
+
+        [Fact]
         public void Should_Fail_When_ContentExceedsMaxLength()
         {
             // Arrange
