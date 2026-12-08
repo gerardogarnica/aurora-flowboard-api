@@ -704,8 +704,8 @@ namespace Aurora.Flowboard.Infrastructure.Database.Migrations
                         .HasColumnName("created_on_utc");
 
                     b.Property<string>("Description")
-                        .HasMaxLength(4000)
-                        .HasColumnType("character varying(4000)")
+                        .HasMaxLength(20000)
+                        .HasColumnType("character varying(20000)")
                         .HasColumnName("description");
 
                     b.Property<DateTime>("EnteredCurrentStateOnUtc")

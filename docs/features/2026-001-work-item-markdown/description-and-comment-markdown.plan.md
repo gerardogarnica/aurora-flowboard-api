@@ -64,7 +64,7 @@
 - Modificar: `src/Aurora.Flowboard.Domain/WorkItems/WorkItem.cs`, `src/Aurora.Flowboard.Domain/WorkItems/WorkItemErrors.cs`
 - Test: `test/Aurora.Flowboard.Domain.UnitTests/WorkItems/WorkItemData.cs`, `test/Aurora.Flowboard.Domain.UnitTests/WorkItems/WorkItemTests.cs`
 
-- [ ] **Paso 1: Escribir los tests que fallan.**
+- [x] **Paso 1: Escribir los tests que fallan.**
 
   En `WorkItemData.cs`, añadir después de `Description`:
 
@@ -239,7 +239,7 @@
   }
   ```
 
-- [ ] **Paso 2: Verlos fallar.**
+- [x] **Paso 2: Verlos fallar.**
 
   ```bash
   dotnet build test/Aurora.Flowboard.Domain.UnitTests/Aurora.Flowboard.Domain.UnitTests.csproj
@@ -253,7 +253,7 @@
 
   Los demás pasan, porque cubren comportamiento que ya existe. Si falla otro test, para.
 
-- [ ] **Paso 3: Implementar.**
+- [x] **Paso 3: Implementar.**
 
   Crear `src/Aurora.Flowboard.Domain/Shared/RichText.cs`:
 
@@ -323,13 +323,13 @@
 
   `Aurora.Flowboard.Domain.Shared` ya es un `global using` del proyecto Domain, así que `WorkItem.cs` no necesita un `using` nuevo.
 
-- [ ] **Paso 4: Verlos pasar.** Repetir los comandos del paso 2: todos en verde. Después, la clase `ViewerRole` completa para confirmar que `Should_FailUpdateDescription_When_ChangedByIsViewer` sigue en verde:
+- [x] **Paso 4: Verlos pasar.** Repetir los comandos del paso 2: todos en verde. Después, la clase `ViewerRole` completa para confirmar que `Should_FailUpdateDescription_When_ChangedByIsViewer` sigue en verde:
 
   ```bash
   ./test/Aurora.Flowboard.Domain.UnitTests/bin/Debug/net10.0/Aurora.Flowboard.Domain.UnitTests.exe -class "Aurora.Flowboard.Domain.UnitTests.WorkItems.WorkItemTests+ViewerRole"
   ```
 
-- [ ] **Paso 5: Commit.** `Keep Markdown indentation and raise the work item description limit`, con:
+- [x] **Paso 5: Commit.** `Keep Markdown indentation and raise the work item description limit`, con:
   - `src/Aurora.Flowboard.Domain/Shared/RichText.cs`
   - `src/Aurora.Flowboard.Domain/WorkItems/WorkItem.cs`
   - `src/Aurora.Flowboard.Domain/WorkItems/WorkItemErrors.cs`
@@ -347,7 +347,7 @@
 
 `WorkItemConfiguration` ya usa `HasMaxLength(WorkItem.MaxDescriptionLength)`, así que el modelo cambió en la tarea 1 y aquí solo se genera la migración. No hay test unitario: la comprobación es `has-pending-model-changes` y la verificación manual final.
 
-- [ ] **Paso 1: Comprobar que hay cambios pendientes** (el equivalente al RED):
+- [x] **Paso 1: Comprobar que hay cambios pendientes** (el equivalente al RED):
 
   ```bash
   dotnet build "Aurora Flowboard.slnx"
@@ -356,13 +356,13 @@
 
   Esperado: indica que **hay** cambios pendientes en el modelo.
 
-- [ ] **Paso 2: Generar la migración.**
+- [x] **Paso 2: Generar la migración.**
 
   ```bash
   dotnet ef migrations add IncreaseWorkItemDescriptionLength --project src/Aurora.Flowboard.Infrastructure --startup-project src/Aurora.Flowboard.Api
   ```
 
-- [ ] **Paso 3: Revisar lo generado.** `Up` debe contener **solo** esto, y `Down` lo mismo con los tipos y longitudes invertidos (`20000` → `4000`):
+- [x] **Paso 3: Revisar lo generado.** `Up` debe contener **solo** esto, y `Down` lo mismo con los tipos y longitudes invertidos (`20000` → `4000`):
 
   ```csharp
   migrationBuilder.AlterColumn<string>(
@@ -382,7 +382,7 @@
   - El `Down` no se edita. Si alguna descripción ya supera 4000 caracteres, PostgreSQL lo rechaza con *value too long* y no se pierden datos (spec, sección 8).
   - El snapshot debe mostrar `HasMaxLength(20000)` y `character varying(20000)` en `Description` de `WorkItem`.
 
-- [ ] **Paso 4: Comprobar que ya no hay cambios pendientes.**
+- [x] **Paso 4: Comprobar que ya no hay cambios pendientes.**
 
   ```bash
   dotnet build src/Aurora.Flowboard.Infrastructure/Aurora.Flowboard.Infrastructure.csproj
@@ -392,7 +392,7 @@
 
   Esperado: *No changes have been made to the model since the last migration.*
 
-- [ ] **Paso 5: Commit.** `Widen work item descriptions to 20000 characters`, con los dos ficheros de la migración, `ApplicationDbContextModelSnapshot.cs` y este plan.
+- [x] **Paso 5: Commit.** `Widen work item descriptions to 20000 characters`, con los dos ficheros de la migración, `ApplicationDbContextModelSnapshot.cs` y este plan.
 
 ### Tarea 3: Normalización y longitud de los comentarios en el dominio
 
@@ -402,7 +402,7 @@
 - Modificar: `src/Aurora.Flowboard.Domain/WorkItems/Comment.cs`, `src/Aurora.Flowboard.Domain/WorkItems/WorkItemErrors.cs`
 - Test: `test/Aurora.Flowboard.Domain.UnitTests/WorkItems/WorkItemTests.cs`
 
-- [ ] **Paso 1: Escribir los tests que fallan.**
+- [x] **Paso 1: Escribir los tests que fallan.**
 
   Al final de la clase anidada `AddComment`:
 
@@ -506,7 +506,7 @@
   }
   ```
 
-- [ ] **Paso 2: Verlos fallar.**
+- [x] **Paso 2: Verlos fallar.**
 
   ```bash
   dotnet build test/Aurora.Flowboard.Domain.UnitTests/Aurora.Flowboard.Domain.UnitTests.csproj
@@ -533,7 +533,7 @@
 
   Los tests de texto sin cambios y de longitud máxima pasan, porque cubren comportamiento que ya existe. Si falla otro test, para.
 
-- [ ] **Paso 3: Implementar.** En `src/Aurora.Flowboard.Domain/WorkItems/Comment.cs`, sustituir `Create` y `UpdateContent` por:
+- [x] **Paso 3: Implementar.** En `src/Aurora.Flowboard.Domain/WorkItems/Comment.cs`, sustituir `Create` y `UpdateContent` por:
 
   ```csharp
   internal static Result<Comment> Create(WorkItem workItem, User author, string content, DateTime createdOnUtc)
@@ -577,13 +577,13 @@
 
   `RichText.Normalize` devuelve `string?` y solo devuelve `null` con una entrada `null`, cosa que la comprobación anterior descarta; por eso el `!`. Si el analizador rechaza el operador `!`, la alternativa mínima es `RichText.Normalize(content) ?? string.Empty`, anotada como desviación.
 
-- [ ] **Paso 4: Verlos pasar.** Repetir el build y el comando del paso 2: todos en verde. Después la clase `ViewerRole`, para confirmar que `Should_AddComment_When_AuthorIsViewer` y `Should_UpdateAndRemoveOwnComment_When_AuthorIsViewer` siguen en verde:
+- [x] **Paso 4: Verlos pasar.** Repetir el build y el comando del paso 2: todos en verde. Después la clase `ViewerRole`, para confirmar que `Should_AddComment_When_AuthorIsViewer` y `Should_UpdateAndRemoveOwnComment_When_AuthorIsViewer` siguen en verde:
 
   ```bash
   ./test/Aurora.Flowboard.Domain.UnitTests/bin/Debug/net10.0/Aurora.Flowboard.Domain.UnitTests.exe -class "Aurora.Flowboard.Domain.UnitTests.WorkItems.WorkItemTests+ViewerRole"
   ```
 
-- [ ] **Paso 5: Commit.** `Normalize comment Markdown and enforce its length in the domain`, con `src/Aurora.Flowboard.Domain/WorkItems/Comment.cs`, `src/Aurora.Flowboard.Domain/WorkItems/WorkItemErrors.cs`, `test/Aurora.Flowboard.Domain.UnitTests/WorkItems/WorkItemTests.cs` y este plan.
+- [x] **Paso 5: Commit.** `Normalize comment Markdown and enforce its length in the domain`, con `src/Aurora.Flowboard.Domain/WorkItems/Comment.cs`, `src/Aurora.Flowboard.Domain/WorkItems/WorkItemErrors.cs`, `test/Aurora.Flowboard.Domain.UnitTests/WorkItems/WorkItemTests.cs` y este plan.
 
 ### Tarea 4: Tests de Application sobre límites y permisos
 
@@ -594,7 +594,7 @@
 
 Application no cambia código de producción: los validadores usan las constantes del dominio y los 403 ya existen. **Estos tests cubren comportamiento que ya existe y deben pasar a la primera.** Si alguno falla, para: el spec suponía un comportamiento que no está. No hay paso RED ni de implementación.
 
-- [ ] **Paso 1: Escribir los tests.**
+- [x] **Paso 1: Escribir los tests.**
 
   En los **cuatro** ficheros de validadores, añadir `using System.Globalization;` como primera línea, antes de `namespace`.
 
@@ -782,7 +782,7 @@ Application no cambia código de producción: los validadores usan las constante
   }
   ```
 
-- [ ] **Paso 2: Verlos pasar.**
+- [x] **Paso 2: Verlos pasar.**
 
   ```bash
   dotnet build test/Aurora.Flowboard.Application.UnitTests/Aurora.Flowboard.Application.UnitTests.csproj
@@ -791,7 +791,7 @@ Application no cambia código de producción: los validadores usan las constante
 
   Todos en verde.
 
-- [ ] **Paso 3: Commit.** `Cover rich text limits and permissions in application tests`, con los seis ficheros de tests y este plan.
+- [x] **Paso 3: Commit.** `Cover rich text limits and permissions in application tests`, con los seis ficheros de tests y este plan.
 
 ### Tarea 5: Reglas de texto enriquecido
 
@@ -800,7 +800,7 @@ Application no cambia código de producción: los validadores usan las constante
 **Ficheros:**
 - Modificar: `.claude/rules/work-items.md`, `.claude/rules/domain-model.md`
 
-- [ ] **Paso 1: `.claude/rules/work-items.md`.** Añadir al final del fichero:
+- [x] **Paso 1: `.claude/rules/work-items.md`.** Añadir al final del fichero:
 
   ```markdown
   ## Rich text fields (Markdown)
@@ -814,7 +814,7 @@ Application no cambia código de producción: los validadores usan las constante
   - A new rich-text field follows the same rules.
   ```
 
-- [ ] **Paso 2: `.claude/rules/domain-model.md`.** En la sección "Enums live in their owning aggregate folder", sustituir la frase:
+- [x] **Paso 2: `.claude/rules/domain-model.md`.** En la sección "Enums live in their owning aggregate folder", sustituir la frase:
 
   ```markdown
   `Shared/` is only for truly cross-aggregate value objects (`Email`, `Color`).
@@ -826,9 +826,9 @@ Application no cambia código de producción: los validadores usan las constante
   `Shared/` is only for truly cross-aggregate value objects (`Email`, `Color`) and for `internal` stateless helpers used by several aggregates (`RichText`, see `work-items.md`). A public static class there must still be an `{X}Errors` catalog (`Errors_Should_BeStaticAndHaveErrorsSuffix`).
   ```
 
-- [ ] **Paso 3: Comprobar.** `grep -n "RichText" .claude/rules/work-items.md .claude/rules/domain-model.md` muestra las dos referencias nuevas.
+- [x] **Paso 3: Comprobar.** `grep -n "RichText" .claude/rules/work-items.md .claude/rules/domain-model.md` muestra las dos referencias nuevas.
 
-- [ ] **Paso 4: Commit.** `Document rich text fields in the work item and domain model rules`, con `.claude/rules/work-items.md`, `.claude/rules/domain-model.md` y este plan.
+- [x] **Paso 4: Commit.** `Document rich text fields in the work item and domain model rules`, con `.claude/rules/work-items.md`, `.claude/rules/domain-model.md` y este plan.
 
 ## Verificación final
 

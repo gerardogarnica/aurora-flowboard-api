@@ -8,7 +8,7 @@ paths:
 
 ## Enums live in their owning aggregate folder
 
-Place enum types in `src/Aurora.Flowboard.Domain/{Aggregate}s/` next to the entity that owns them (`ProjectRole`, `WorkItemType`, `Priority`...), never in `Shared/`. `Shared/` is only for truly cross-aggregate value objects (`Email`, `Color`).
+Place enum types in `src/Aurora.Flowboard.Domain/{Aggregate}s/` next to the entity that owns them (`ProjectRole`, `WorkItemType`, `Priority`...), never in `Shared/`. `Shared/` is only for truly cross-aggregate value objects (`Email`, `Color`) and for `internal` stateless helpers used by several aggregates (`RichText`, see `work-items.md`). A public static class there must still be an `{X}Errors` catalog (`Errors_Should_BeStaticAndHaveErrorsSuffix`).
 
 ## Value objects
 

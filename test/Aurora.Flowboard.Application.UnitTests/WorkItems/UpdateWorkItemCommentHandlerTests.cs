@@ -171,4 +171,31 @@ public sealed class UpdateWorkItemCommentHandlerTests
         // Assert
         await _dbContext.DidNotReceive().SaveChangesAsync(Arg.Any<CancellationToken>());
     }
+
+    [Fact]
+    public async Task Should_ReturnForbiddenAndNotPersist_When_UserIsNotCommentAuthor()
+    {
+        // Arrange
+        User admin = WorkItemCommandData.GetAdmin();
+        WorkItem workItem = WorkItemCommandData.GetWorkItemWithComment(admin, out Guid commentId);
+        User otherMember = WorkItemCommandData.GetAssignee();
+        workItem.Project.AddMember(otherMember, ProjectRole.Developer, admin, WorkItemCommandData.UtcNow);
+        _userContext.UserId.Returns(otherMember.Id);
+        _dateTimeProvider.UtcNow.Returns(WorkItemCommandData.UtcNow);
+
+        _dbContext.Seed(c => c.WorkItems, workItem);
+        _dbContext.Seed(c => c.Users, otherMember);
+
+        UpdateWorkItemCommentCommand command = new(workItem.Id, commentId, WorkItemCommandData.UpdatedContent);
+
+        // Act
+        Result result = await _handler.Handle(command, CancellationToken.None);
+
+        // Assert
+        result.IsSuccessful.Should().BeFalse();
+        result.Error.Should().Be(WorkItemErrors.CommentNotOwnedByUser);
+        result.Error.ErrorType.Should().Be(BaseErrorType.Forbidden);
+        workItem.Comments.Single().Content.Should().Be(WorkItemCommandData.Content);
+        await _dbContext.DidNotReceive().SaveChangesAsync(Arg.Any<CancellationToken>());
+    }
 }
