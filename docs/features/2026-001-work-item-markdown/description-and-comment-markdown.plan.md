@@ -1,9 +1,9 @@
 # Markdown en la descripción y los comentarios de un work item — Plan de implementación
 
 **Fecha:** 2026-12-03
-**Estado:** Aprobado
+**Estado:** Implementado
 **Tickets:** FLW-32, FLW-58
-**Rama:** `feature/work-item-markdown` · **PR:** —
+**Rama:** `feature/work-item-markdown` · **PR:** #72
 **Spec:** `docs/features/2026-001-work-item-markdown/description-and-comment-markdown.design.md`
 
 **Objetivo:** que la descripción y los comentarios de un work item admitan Markdown con HTML incrustado. La API los guarda y los devuelve sin alterarlos, salvo la normalización de los bordes, y la descripción admite hasta 20 000 caracteres.

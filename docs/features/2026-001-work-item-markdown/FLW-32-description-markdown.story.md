@@ -1,7 +1,7 @@
 # Formato Markdown en la descripción de un work item — Historia
 
 **Fecha:** 2026-12-01
-**Estado:** Aprobado
+**Estado:** Implementado
 **Tickets:** FLW-32
 **Feature:** `docs/features/2026-001-work-item-markdown/feature.md`
 **Spec:** `docs/features/2026-001-work-item-markdown/description-and-comment-markdown.design.md`

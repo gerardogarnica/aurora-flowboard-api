@@ -1,9 +1,9 @@
 # Markdown en la descripción y los comentarios de un work item — Diseño
 
 **Fecha:** 2026-12-03
-**Estado:** Aprobado
+**Estado:** Implementado
 **Tickets:** FLW-32, FLW-58
-**Rama:** `feature/work-item-markdown` · **PR:** —
+**Rama:** `feature/work-item-markdown` · **PR:** #72
 **Plan:** `docs/features/2026-001-work-item-markdown/description-and-comment-markdown.plan.md`
 
 ## 1. Contexto y problema

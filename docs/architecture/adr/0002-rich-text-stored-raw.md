@@ -1,9 +1,9 @@
 # 0002 — El texto enriquecido se guarda tal cual y lo sanea quien lo renderiza
 
 **Fecha:** 2026-12-03
-**Estado:** Borrador
+**Estado:** Implementado
 **Tickets:** FLW-32, FLW-58
-**Rama:** `feature/work-item-markdown` · **PR:** —
+**Rama:** `feature/work-item-markdown` · **PR:** #72
 **Relacionado:** `docs/features/2026-001-work-item-markdown/description-and-comment-markdown.design.md`
 
 ## Contexto
