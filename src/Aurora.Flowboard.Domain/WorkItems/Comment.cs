@@ -33,11 +33,16 @@ public sealed class Comment
             return Result.Fail<Comment>(WorkItemErrors.CommentContentRequired);
         }
 
+        if (content.Length > MaxContentLength)
+        {
+            return Result.Fail<Comment>(WorkItemErrors.CommentContentTooLong);
+        }
+
         return new Comment(
             Guid.NewGuid(),
             workItem.Id,
             author.Id,
-            content.Trim(),
+            RichText.Normalize(content)!,
             createdOnUtc);
     }
 
@@ -48,7 +53,12 @@ public sealed class Comment
             return Result.Fail(WorkItemErrors.CommentContentRequired);
         }
 
-        Content = content.Trim();
+        if (content.Length > MaxContentLength)
+        {
+            return Result.Fail(WorkItemErrors.CommentContentTooLong);
+        }
+
+        Content = RichText.Normalize(content)!;
         UpdatedOnUtc = updatedOnUtc;
 
         return Result.Ok();

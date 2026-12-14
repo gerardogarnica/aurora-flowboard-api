@@ -16,7 +16,7 @@ public static class WorkItemErrors
 
     public static readonly BaseError DescriptionTooLong = BaseError.Validation(
         "WorkItem.DescriptionTooLong",
-        "Work item description cannot exceed 4000 characters");
+        $"Work item description cannot exceed {WorkItem.MaxDescriptionLength} characters");
 
     public static readonly BaseError EstimatedPointsInvalid = BaseError.Validation(
         "WorkItem.EstimatedPointsInvalid",
@@ -53,6 +53,10 @@ public static class WorkItemErrors
     public static readonly BaseError CommentContentRequired = BaseError.Validation(
         "WorkItem.CommentContentRequired",
         "Comment content is required");
+
+    public static readonly BaseError CommentContentTooLong = BaseError.Validation(
+        "WorkItem.CommentContentTooLong",
+        $"Comment content cannot exceed {Comment.MaxContentLength} characters");
 
     public static readonly BaseError TimeEntryHoursInvalid = BaseError.Validation(
         "WorkItem.TimeEntryHoursInvalid",

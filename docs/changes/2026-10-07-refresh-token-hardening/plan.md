@@ -4,7 +4,7 @@
 **Estado:** Implementado
 **Tickets:** I3, I4, M11
 **Rama:** `fix/refresh-token-hardening` · **PR:** #32
-**Spec:** `docs/specs/2026-10-07-refresh-token-hardening-design.md`
+**Spec:** `docs/changes/2026-10-07-refresh-token-hardening/design.md`
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 

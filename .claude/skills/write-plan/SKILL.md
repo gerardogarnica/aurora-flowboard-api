@@ -1,7 +1,7 @@
 ---
 name: write-plan
-description: Escribe el plan de implementación de un spec aprobado. Lo divide en tareas commiteables con TDD, código completo, comandos de verificación y la skill del repo que implementa cada tarea, y lo guarda en docs/plans/YYYY-MM-DD-<tema>-plan.md con la plantilla del repo. Úsala cuando el usuario pida el plan de un spec, o al terminar la skill spec.
-argument-hint: <ruta del spec, p. ej. docs/specs/2026-10-20-optimistic-concurrency-design.md>
+description: Escribe el plan de implementación de un spec aprobado. Lo divide en tareas commiteables con TDD, código completo, comandos de verificación y la skill del repo que implementa cada tarea, y lo guarda junto al spec (<tema>.plan.md en la carpeta del feature, o plan.md en la del cambio) con la plantilla del repo. Úsala cuando el usuario pida el plan de un spec, o al terminar la skill spec.
+argument-hint: <ruta del spec, p. ej. docs/features/2026-001-work-item-markdown/description-markdown.design.md>
 ---
 
 # Escribir un plan de implementación
@@ -17,7 +17,7 @@ Habla con el usuario en español. Sigue `.claude/rules/documentation.md` (estruc
 ## 1. Entrada
 
 - Lee el spec completo. Si su encabezado no dice `**Estado:** Aprobado`, para y dilo: el plan se escribe sobre un diseño aprobado.
-- Si no se indicó ruta, busca en `docs/specs/` el spec aprobado más reciente sin `**Plan:**` y confírmalo con el usuario.
+- Si no se indicó ruta, busca en `docs/features/*/*.design.md` y `docs/changes/*/design.md` el spec aprobado más reciente sin `**Plan:**` y confírmalo con el usuario.
 
 ## 2. Contexto
 
@@ -30,7 +30,7 @@ Antes de dividir en tareas, decide qué ficheros se crean y cuáles se modifican
 
 ## 4. Tareas
 
-Crea `docs/plans/YYYY-MM-DD-<tema>-plan.md` a partir de `docs/templates/plan.md`, con la misma fecha y tema que el spec y `**Estado:** Borrador`.
+Crea el plan a partir de `docs/templates/plan.md`, en la misma carpeta que el spec: `<tema>.plan.md` con el mismo `<tema>` que `<tema>.design.md` en una carpeta de feature, o `plan.md` en una de `docs/changes/`. Usa `**Estado:** Borrador`.
 
 - **Una tarea es una unidad commiteable**: p. ej. un método de dominio y sus tests, un handler y sus tests, un endpoint, una configuración de EF y su migración, una actualización de docs. Orden habitual: dominio → application → infraestructura → API → docs.
 - Cada tarea lleva:
@@ -59,7 +59,7 @@ Revisa el fichero y corrige sin preguntar:
 
 ## 6. Cierre
 
-- Enlaza el plan desde el encabezado del spec (`**Plan:**`) y, en la tabla "Specs y planes" de `docs/README.md`, rellena la columna "Plan" de la fila que ya creó `spec` (no añadas otra fila; si no existe, créala).
+- Enlaza el plan desde el encabezado del spec (`**Plan:**`). `docs/README.md` no cambia: la fila del feature o del cambio ya existe (si es de `changes/` y falta, créala).
 - Pide al usuario que lo revise. Si pide cambios, aplícalos y repite el paso 5.
 - Con su aprobación, cambia el encabezado a `**Estado:** Aprobado`. **Aprobar el plan autoriza un commit por tarea durante su ejecución**; nunca push ni PR sin que el usuario lo pida.
 - No hagas commit del plan salvo que el usuario lo pida.

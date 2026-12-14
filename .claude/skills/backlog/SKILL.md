@@ -1,6 +1,6 @@
 ---
 name: backlog
-description: Define un feature del backlog a alto nivel (problema, usuarios, valor, alcance, prioridad, tamaño e historias candidatas), decide si amerita un Milestone en Flowboard y escribe docs/backlog/YYYY-MM-DD-<tema>-feature.md con la plantilla del repo. Úsala cuando el usuario traiga una idea, una necesidad o un feature que quiera registrar o priorizar antes de escribir historias o specs.
+description: Define un feature del backlog a alto nivel (problema, usuarios, valor, alcance, prioridad, tamaño e historias candidatas), decide si amerita un Milestone en Flowboard y escribe docs/features/YYYY-###-<tema>/feature.md con la plantilla del repo. Úsala cuando el usuario traiga una idea, una necesidad o un feature que quiera registrar o priorizar antes de escribir historias o specs.
 argument-hint: <idea o feature, en una o dos frases>
 ---
 
@@ -20,7 +20,7 @@ Un feature es una apuesta, no un diseño: dice **qué** y **por qué**, nunca **
   - los *Non-Goals* (§3.2);
   - el glosario y los términos prohibidos en el MVP (*Epic*, *Sprint*, *Release*, *Initiative*…);
   - las mejoras futuras (§15).
-- Mira `docs/backlog/` y `docs/reviews/backend-gap-analysis.md` por si el feature ya existe o se solapa con otro. Si se solapa, dilo y pregunta si se amplía el existente o se crea uno nuevo.
+- Mira los `feature.md` de `docs/features/` y `docs/reviews/backend-gap-analysis.md` por si el feature ya existe o se solapa con otro. Si se solapa, dilo y pregunta si se amplía el existente o se crea uno nuevo.
 - Si el feature choca con un *Non-Goal* o usa un término prohibido, dilo explícitamente. No lo reformules en silencio: es una decisión de producto del usuario.
 
 ## 2. Lo mínimo que falta
@@ -61,12 +61,13 @@ Los campos sugeridos respetan los límites del dominio:
 
 ## 5. Escritura
 
-- Crea `docs/backlog/YYYY-MM-DD-<tema>-feature.md` a partir de `docs/templates/feature.md`.
+- Crea la carpeta `docs/features/YYYY-###-<tema>/` y, dentro, `feature.md` a partir de `docs/templates/feature.md`.
+  - `YYYY` es el año actual y `###` el siguiente número de ese año: el mayor de las carpetas `docs/features/YYYY-*` más uno, con tres dígitos (`001` si no hay ninguna).
   - `<tema>` va en kebab-case inglés.
   - `**Estado:** Borrador`.
   - `**Milestone:**` lleva `—` si todavía no se ha creado, o `No aplica`.
   - `**Historias:**` lleva `—`.
-- Añade su fila en `docs/README.md`, tabla "Features", con `—` en la columna "Historias".
+- Añade su fila en `docs/README.md`, tabla "Features", con `—` en la columna "Tickets".
 
 ## 6. Revisión del usuario
 
@@ -75,4 +76,4 @@ Los campos sugeridos respetan los límites del dominio:
   - cambia el encabezado a `**Estado:** Aprobado` y la columna "Estado" de su fila en `docs/README.md`;
   - si lleva milestone, recuérdale que lo cree en Flowboard con los campos de la sección 7 y que te diga el nombre final para ponerlo en `**Milestone:**`.
 - No hagas commit salvo que te lo pida.
-- Siguiente paso: **propón** (no invoques por tu cuenta) la skill `story` con la ruta del feature y la primera historia candidata.
+- Siguiente paso: **propón** (no invoques por tu cuenta) la skill `story` con la ruta del `feature.md` y la primera historia candidata.

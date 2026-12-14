@@ -4,7 +4,7 @@
 **Estado:** Implementado
 **Tickets:** —
 **Rama:** `feature/dashboard` · **PR:** —
-**Plan:** `docs/plans/2026-11-07-dashboard-plan.md`
+**Plan:** `docs/changes/2026-11-07-dashboard/plan.md`
 
 ## 1. Contexto y problema
 

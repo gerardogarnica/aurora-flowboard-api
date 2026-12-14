@@ -4,7 +4,7 @@
 **Estado:** Implementado
 **Tickets:** —
 **Rama:** `feature/dashboard` · **PR:** —
-**Spec:** `docs/specs/2026-11-07-dashboard-design.md`
+**Spec:** `docs/changes/2026-11-07-dashboard/design.md`
 
 **Objetivo:** que la API calcule, con una sola definición de abierto, backlog, en vuelo y estancado, los datos del Home y de My Issues: `GET dashboard`, `GET work-items` y los campos nuevos del board y del detalle.
 

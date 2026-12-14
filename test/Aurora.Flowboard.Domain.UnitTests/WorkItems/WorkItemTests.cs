@@ -1,3 +1,5 @@
+using System.Globalization;
+
 namespace Aurora.Flowboard.Domain.UnitTests.WorkItems;
 
 public sealed class WorkItemTests
@@ -96,7 +98,7 @@ public sealed class WorkItemTests
         }
 
         [Fact]
-        public void Should_TrimTitleAndDescription_When_Created()
+        public void Should_TrimTitleAndNormalizeDescription_When_Created()
         {
             // Arrange
             var (project, admin) = WorkItemData.GetActiveProjectWithFlow();
@@ -104,11 +106,10 @@ public sealed class WorkItemTests
             // Act
             Result<WorkItem> result = WorkItem.Create(
                 $"  {WorkItemData.Title}  ",
-                $"  {WorkItemData.Description}  ",
+                $"\n\n  {WorkItemData.Description}  \n",
                 WorkItemData.Type,
                 WorkItemData.Priority,
                 project,
-                
                 admin,
                 null,
                 null,
@@ -116,7 +117,7 @@ public sealed class WorkItemTests
 
             // Assert
             result.Value.Title.Should().Be(WorkItemData.Title);
-            result.Value.Description.Should().Be(WorkItemData.Description);
+            result.Value.Description.Should().Be($"  {WorkItemData.Description}");
         }
 
         [Fact]
@@ -310,7 +311,7 @@ public sealed class WorkItemTests
         {
             // Arrange
             var (project, admin) = WorkItemData.GetActiveProjectWithFlow();
-            string longDescription = new('A', 4001);
+            string longDescription = new('A', WorkItem.MaxDescriptionLength + 1);
 
             // Act
             Result<WorkItem> result = WorkItem.Create(
@@ -621,6 +622,8 @@ public sealed class WorkItemTests
 
     public sealed class UpdateDescription : BaseTest
     {
+        private const int ExpectedMaxDescriptionLength = 20_000;
+
         [Fact]
         public void Should_UpdateDescription_When_DataIsValid()
         {
@@ -638,7 +641,7 @@ public sealed class WorkItemTests
         }
 
         [Fact]
-        public void Should_TrimDescription_When_Updated()
+        public void Should_NormalizeDescription_When_Updated()
         {
             // Arrange
             var (workItem, _, admin) = WorkItemData.GetWorkItemWithContext();
@@ -647,7 +650,7 @@ public sealed class WorkItemTests
             workItem.UpdateDescription("  New description  ", admin, WorkItemData.UpdatedOnUtc);
 
             // Assert
-            workItem.Description.Should().Be("New description");
+            workItem.Description.Should().Be("  New description");
         }
 
         [Fact]
@@ -780,7 +783,7 @@ public sealed class WorkItemTests
         }
 
         [Fact]
-        public void Should_BeNoOp_When_DescriptionOnlyDiffersBySurroundingWhitespace()
+        public void Should_BeNoOp_When_DescriptionOnlyDiffersByTrailingWhitespace()
         {
             // Arrange
             var (workItem, _, admin) = WorkItemData.GetWorkItemWithContext();
@@ -791,13 +794,92 @@ public sealed class WorkItemTests
             DateTime laterUpdatedOnUtc = WorkItemData.UpdatedOnUtc.AddDays(1);
 
             // Act
-            Result result = workItem.UpdateDescription("  abc  ", admin, laterUpdatedOnUtc);
+            Result result = workItem.UpdateDescription("abc\n\n  ", admin, laterUpdatedOnUtc);
 
             // Assert
             result.IsSuccessful.Should().BeTrue();
             workItem.UpdatedOnUtc.Should().Be(updatedOnUtcAfterFirstUpdate);
             workItem.ChangeLogs.Count(c => c.ChangeType == WorkItemChangeType.DescriptionUpdated)
                 .Should().Be(changeLogCountAfterFirstUpdate);
+        }
+
+        [Fact]
+        public void Should_KeepMarkdownAndHtmlVerbatim_When_DescriptionUpdated()
+        {
+            // Arrange
+            var (workItem, _, admin) = WorkItemData.GetWorkItemWithContext();
+
+            // Act
+            Result result = workItem.UpdateDescription(WorkItemData.MarkdownWithHtml, admin, WorkItemData.UpdatedOnUtc);
+
+            // Assert
+            result.IsSuccessful.Should().BeTrue();
+            workItem.Description.Should().Be(WorkItemData.MarkdownWithHtml);
+        }
+
+        [Fact]
+        public void Should_KeepFirstLineIndentation_When_DescriptionUpdated()
+        {
+            // Arrange
+            var (workItem, _, admin) = WorkItemData.GetWorkItemWithContext();
+
+            // Act
+            workItem.UpdateDescription("    int total = 1;\n\nExplanation", admin, WorkItemData.UpdatedOnUtc);
+
+            // Assert
+            workItem.Description.Should().Be("    int total = 1;\n\nExplanation");
+        }
+
+        [Fact]
+        public void Should_RemoveLeadingBlankLinesAndTrailingWhitespace_When_DescriptionUpdated()
+        {
+            // Arrange
+            var (workItem, _, admin) = WorkItemData.GetWorkItemWithContext();
+
+            // Act
+            workItem.UpdateDescription("\r\n \t\n  # Title\r\n\r\nBody \t\n\n", admin, WorkItemData.UpdatedOnUtc);
+
+            // Assert
+            workItem.Description.Should().Be("  # Title\r\n\r\nBody");
+        }
+
+        [Fact]
+        public void Should_StoreEmptyDescription_When_OnlyWhitespaceIsProvided()
+        {
+            // Arrange
+            var (workItem, _, admin) = WorkItemData.GetWorkItemWithContext();
+
+            // Act
+            Result result = workItem.UpdateDescription(" \n\t\n ", admin, WorkItemData.UpdatedOnUtc);
+
+            // Assert
+            result.IsSuccessful.Should().BeTrue();
+            workItem.Description.Should().BeEmpty();
+        }
+
+        [Fact]
+        public void Should_UpdateDescription_When_LengthIsExactlyMax()
+        {
+            // Arrange
+            var (workItem, _, admin) = WorkItemData.GetWorkItemWithContext();
+            string description = new('A', ExpectedMaxDescriptionLength);
+
+            // Act
+            Result result = workItem.UpdateDescription(description, admin, WorkItemData.UpdatedOnUtc);
+
+            // Assert
+            result.IsSuccessful.Should().BeTrue();
+            workItem.Description.Should().Be(description);
+        }
+
+        [Fact]
+        public void Should_IncludeMaxLengthInMessage_When_DescriptionTooLong()
+        {
+            // Act
+            string message = WorkItemErrors.DescriptionTooLong.Message;
+
+            // Assert
+            message.Should().Contain(ExpectedMaxDescriptionLength.ToString(CultureInfo.InvariantCulture));
         }
     }
 
@@ -2193,6 +2275,65 @@ public sealed class WorkItemTests
             result.IsSuccessful.Should().BeFalse();
             result.Error.Should().Be(ProjectErrors.OperationNotAllowedInCurrentStatus);
         }
+
+        [Fact]
+        public void Should_KeepMarkdownAndHtmlVerbatim_When_CommentAdded()
+        {
+            // Arrange
+            var (workItem, _, admin) = WorkItemData.GetWorkItemWithContext();
+
+            // Act
+            Result result = workItem.AddComment(admin, WorkItemData.MarkdownWithHtml, WorkItemData.CreatedOnUtc);
+
+            // Assert
+            result.IsSuccessful.Should().BeTrue();
+            workItem.Comments.Single().Content.Should().Be(WorkItemData.MarkdownWithHtml);
+        }
+
+        [Fact]
+        public void Should_RemoveLeadingBlankLinesAndTrailingWhitespace_When_CommentAdded()
+        {
+            // Arrange
+            var (workItem, _, admin) = WorkItemData.GetWorkItemWithContext();
+
+            // Act
+            workItem.AddComment(admin, "\n\n    int total = 1;\n\nDone  \n", WorkItemData.CreatedOnUtc);
+
+            // Assert
+            workItem.Comments.Single().Content.Should().Be("    int total = 1;\n\nDone");
+        }
+
+        [Fact]
+        public void Should_Fail_When_ContentExceedsMaxLength()
+        {
+            // Arrange
+            var (workItem, _, admin) = WorkItemData.GetWorkItemWithContext();
+            string longContent = new('A', Comment.MaxContentLength + 1);
+
+            // Act
+            Result result = workItem.AddComment(admin, longContent, WorkItemData.CreatedOnUtc);
+
+            // Assert
+            result.IsSuccessful.Should().BeFalse();
+            result.Error.Should().Be(WorkItemErrors.CommentContentTooLong);
+            workItem.Comments.Should().BeEmpty();
+            workItem.ChangeLogs.Should().NotContain(c => c.ChangeType == WorkItemChangeType.CommentAdded);
+        }
+
+        [Fact]
+        public void Should_AddComment_When_LengthIsExactlyMax()
+        {
+            // Arrange
+            var (workItem, _, admin) = WorkItemData.GetWorkItemWithContext();
+            string content = new('A', Comment.MaxContentLength);
+
+            // Act
+            Result result = workItem.AddComment(admin, content, WorkItemData.CreatedOnUtc);
+
+            // Assert
+            result.IsSuccessful.Should().BeTrue();
+            workItem.Comments.Single().Content.Should().Be(content);
+        }
     }
 
     public sealed class UpdateComment : BaseTest
@@ -2308,6 +2449,56 @@ public sealed class WorkItemTests
             // Assert
             result.IsSuccessful.Should().BeFalse();
             result.Error.Should().Be(ProjectErrors.OperationNotAllowedInCurrentStatus);
+        }
+
+        [Fact]
+        public void Should_KeepMarkdownAndHtmlVerbatim_When_CommentUpdated()
+        {
+            // Arrange
+            var (workItem, _, admin) = WorkItemData.GetWorkItemWithContext();
+            workItem.AddComment(admin, "Original content", WorkItemData.CreatedOnUtc);
+            Guid commentId = workItem.Comments.Single().Id;
+
+            // Act
+            Result result = workItem.UpdateComment(commentId, admin, WorkItemData.MarkdownWithHtml, WorkItemData.UpdatedOnUtc);
+
+            // Assert
+            result.IsSuccessful.Should().BeTrue();
+            workItem.Comments.Single().Content.Should().Be(WorkItemData.MarkdownWithHtml);
+        }
+
+        [Fact]
+        public void Should_NormalizeContent_When_CommentUpdated()
+        {
+            // Arrange
+            var (workItem, _, admin) = WorkItemData.GetWorkItemWithContext();
+            workItem.AddComment(admin, "Original content", WorkItemData.CreatedOnUtc);
+            Guid commentId = workItem.Comments.Single().Id;
+
+            // Act
+            workItem.UpdateComment(commentId, admin, "\n\n    int total = 1;\n\nDone  \n", WorkItemData.UpdatedOnUtc);
+
+            // Assert
+            workItem.Comments.Single().Content.Should().Be("    int total = 1;\n\nDone");
+        }
+
+        [Fact]
+        public void Should_Fail_When_ContentExceedsMaxLength()
+        {
+            // Arrange
+            var (workItem, _, admin) = WorkItemData.GetWorkItemWithContext();
+            workItem.AddComment(admin, "Original content", WorkItemData.CreatedOnUtc);
+            Guid commentId = workItem.Comments.Single().Id;
+            string longContent = new('A', Comment.MaxContentLength + 1);
+
+            // Act
+            Result result = workItem.UpdateComment(commentId, admin, longContent, WorkItemData.UpdatedOnUtc);
+
+            // Assert
+            result.IsSuccessful.Should().BeFalse();
+            result.Error.Should().Be(WorkItemErrors.CommentContentTooLong);
+            workItem.Comments.Single().Content.Should().Be("Original content");
+            workItem.ChangeLogs.Should().NotContain(c => c.ChangeType == WorkItemChangeType.CommentUpdated);
         }
     }
 

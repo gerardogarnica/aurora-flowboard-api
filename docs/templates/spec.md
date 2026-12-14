@@ -8,7 +8,7 @@
 
 ## 1. Contexto y problema
 
-Qué pasa hoy, con referencias al código (`Ruta/Fichero.cs:línea`) y por qué es un problema. Si viene de una historia, enlázala (`docs/stories/...`).
+Qué pasa hoy, con referencias al código (`Ruta/Fichero.cs:línea`) y por qué es un problema. Si viene de una o varias historias, enlázalas (`docs/features/.../FLW-NN-<tema>.story.md` o `docs/changes/.../story.md`).
 
 ## 2. Objetivo y criterios de éxito
 

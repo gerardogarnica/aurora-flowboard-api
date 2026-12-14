@@ -4,7 +4,7 @@
 **Estado:** Implementado
 **Tickets:** I9
 **Rama:** `fix/optimistic-concurrency` · **PR:** #41
-**Relacionado:** `docs/specs/2026-10-16-optimistic-concurrency-design.md`
+**Relacionado:** `docs/changes/2026-10-16-optimistic-concurrency/design.md`
 
 ## Contexto
 

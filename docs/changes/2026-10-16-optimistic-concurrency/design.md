@@ -4,7 +4,7 @@
 **Estado:** Implementado
 **Tickets:** I9 (ver `docs/reviews/review-remediation-plan.md` y la página de seguimiento)
 **Rama:** `fix/optimistic-concurrency` · **PR:** #41
-**Plan:** `docs/plans/2026-10-16-optimistic-concurrency-plan.md`
+**Plan:** `docs/changes/2026-10-16-optimistic-concurrency/plan.md`
 **ADR:** `docs/architecture/adr/0001-optimistic-concurrency.md`
 
 ## 1. Contexto y problema

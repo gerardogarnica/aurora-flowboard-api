@@ -32,7 +32,7 @@ Objetivo de este paso: terminar con un **encargo** que use el resto de la skill:
 3. Verifica en el código cada entrada de `where`. Las líneas son de la revisión sobre `44f0f22` y pueden haber cambiado; si el problema ya no existe, dilo y propón marcarlo como `dismissed`.
 4. Lo que el plan asigna a otros puntos (p. ej. la concurrencia a I9) queda fuera de alcance; anótalo con su ID.
 5. Lee las rules de `.claude/rules/` que toquen las áreas afectadas.
-6. **Retomar:** busca en `docs/specs/` y `docs/plans/` documentos cuyo `**Tickets:**` incluya estos IDs. Si existen, no empieces de cero; dile al usuario dónde se quedó y sigue desde ahí:
+6. **Retomar:** busca en `docs/changes/*/` documentos cuyo `**Tickets:**` incluya estos IDs. Si existen, no empieces de cero; dile al usuario dónde se quedó y sigue desde ahí:
    - spec en `Borrador` → retoma la skill `spec` en su revisión;
    - spec `Aprobado` sin plan, o plan en `Borrador` → `write-plan`;
    - plan `Aprobado` con tareas sin marcar → ofrece `execute-plan` (paso 4);
@@ -85,4 +85,4 @@ Objetivo de este paso: terminar con un **encargo** que use el resto de la skill:
 - En el PR, `Summary` empieza nombrando los puntos (p. ej. "Fixes finding **I5** from the full repository review").
 - Actualiza el tracker de cada punto con `ArtifactData` → `update`, usando `if_version` con la versión que leíste en el paso 1: `status: "in_progress"` y una `note` con el número de PR y un resumen de una línea. Cuando el usuario confirme el merge, pasa a `status: "done"`.
 
-**Tras el merge (general):** si el encargo tuvo spec y plan, pásalos a `**Estado:** Implementado`, rellena `**PR:**` en sus encabezados y actualiza la columna "Estado" de `docs/README.md` (commit solo si el usuario lo pide).
+**Tras el merge (general):** si el encargo tuvo spec y plan (en `docs/changes/YYYY-MM-DD-<tema>/`), pásalos a `**Estado:** Implementado`, rellena `**PR:**` en sus encabezados y actualiza la columna "Estado" de su fila en la tabla "Cambios sin feature" de `docs/README.md` (commit solo si el usuario lo pide).

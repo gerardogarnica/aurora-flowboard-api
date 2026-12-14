@@ -4,6 +4,8 @@ internal static class WorkItemData
 {
     public const string Title = "Implement authentication";
     public const string Description = "Add JWT-based authentication";
+    public const string MarkdownWithHtml =
+        "# Requirement\n\n- **Bold** item\n- `inline code` item\n\n```csharp\nint total = 1;\n```\n\n| Field | Value |\n|---|---|\n| A | 1 |\n\n<b onclick=\"alert(1)\">bold</b><script>alert(1)</script>";
     public const WorkItemType Type = WorkItemType.Story;
     public const Priority Priority = Priority.Medium;
     public const int EstimatedPoints = 5;
