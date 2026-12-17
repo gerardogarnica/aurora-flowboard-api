@@ -28,5 +28,5 @@ Criterio: una rama por fase cuando los cambios son pequeños y del mismo tema, y
 ## Flujo por rama
 
 - Crear cada rama desde `staging` actualizado. Las ramas `fix/*` se fusionan en `staging`, y luego `staging` pasa a `main`.
-- Antes de abrir cada PR: `dotnet build`, los tres ejecutables de tests y los agentes `arch-guard` y `code-reviewer`, porque cada cambio cruza capas.
+- Antes de abrir cada PR: `bash scripts/verify.sh` (build y los tres ejecutables de tests) y el agente `code-reviewer`, porque cada cambio cruza capas.
 - Al abrir el PR, anotar su número en las notas del punto en la página de seguimiento y pasarlo a "En curso". Cuando se fusione, marcarlo como "Hecho".

@@ -42,7 +42,7 @@
 
 ## Verificación final
 
-- [ ] `dotnet-test-runner` limpio (build + los tres ejecutables de tests)
+- [ ] `bash scripts/verify.sh` limpio (build + los tres ejecutables de tests)
 - [ ] `dotnet ef migrations has-pending-model-changes` (si cambió el modelo)
-- [ ] `arch-guard` y `code-reviewer`
+- [ ] `code-reviewer`
 - [ ] Verificación manual:

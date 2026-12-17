@@ -52,7 +52,8 @@ test/
 │   └── {name}.Domain.UnitTests.csproj
 └── {name}.Application.UnitTests
     ├── Abstractions/
-    │   └── MockDbSetHelper.cs           → CreateMockDbSet<T> + async query provider
+    │   ├── DbContextSeedExtensions.cs   → _dbContext.Seed(c => c.Users, user)
+    │   └── MockDbSetHelper.cs           → async query provider behind Seed
     ├── {Feature}/
     │   ├── {Feature}CommandData.cs      → ProjectCommandData
     │   ├── {Feature}QueryData.cs        → ProjectQueryData
@@ -88,7 +89,7 @@ public sealed class ProjectTests
     }
 
     // No domain events asserted here — no base class needed
-    public sealed class CanAddOrUpdateFlow
+    public sealed class CanModifyFlowStates
     {
         [Fact]
         public void Should_ReturnTrue_When_StatusIsActive() { }
@@ -144,10 +145,10 @@ Compare against the `BaseError` instance itself, never against its code or messa
 ```csharp
 result.IsSuccessful.Should().BeTrue();
 
-FlowCreatedDomainEvent domainEvent =
-    AssertDomainEventWasPublished<FlowCreatedDomainEvent>(result.Value);
+ProjectCreatedDomainEvent domainEvent =
+    AssertDomainEventWasPublished<ProjectCreatedDomainEvent>(result.Value);
 
-domainEvent.FlowId.Should().Be(result.Value.Id);
+domainEvent.ProjectId.Should().Be(result.Value.Id);
 ```
 
 `AssertDomainEventWasPublished<T>` already asserts the event exists and is unique, then returns it — use the return value to check the payload.
@@ -249,25 +250,26 @@ private readonly IDateTimeProvider _dateTimeProvider = Substitute.For<IDateTimeP
 ```
 
 `DbSet<T>` cannot be substituted directly — EF Core's async LINQ operators need a real
-async query provider. Use `MockDbSetHelper.CreateMockDbSet` from `Application.UnitTests/Abstractions/MockDbSetHelper.cs`:
+async query provider. Seed each set the handler reads with `_dbContext.Seed(...)` from `Abstractions/DbContextSeedExtensions.cs`, one line per `DbSet` (`.claude/rules/unit-tests.md` explains why not `MockDbSetHelper.CreateMockDbSet`):
 
 ```csharp
-DbSet<User> usersMock = MockDbSetHelper.CreateMockDbSet([user]);
-_dbContext.Users.Returns(usersMock);
+_dbContext.Seed(c => c.Projects, project);
+_dbContext.Seed(c => c.Users, assignee, admin);
+_dbContext.Seed(c => c.Components);   // empty
 ```
-
-For the empty case use `MockDbSetHelper.CreateMockDbSet(Array.Empty<User>())`.
 
 ### 3. Verify Behavior, Not Implementation
 
 ```csharp
-// ✅ CORRECT — the observable outcome
+// The observable outcome: changes saved, or nothing saved on failure
 await _dbContext.Received(1).SaveChangesAsync(Arg.Any<CancellationToken>());
 await _dbContext.DidNotReceive().SaveChangesAsync(Arg.Any<CancellationToken>());
 
-// ❌ WRONG — internal orchestration detail
-_dbContext.WorkItems.Received(1).Add(Arg.Any<WorkItem>());
+// A create handler's outcome is the new entity added to its set
+_dbContext.Components.Received(1).Add(Arg.Any<Component>());
 ```
+
+Assert `Add` only when adding the entity is what the handler is for (a create), on the context property or on the set `Seed` returned. For a handler that changes a loaded entity, assert the entity's new state, not the calls that got it there.
 
 To assert on the shape of an argument, use `Arg.Is<T>(predicate)`:
 
@@ -375,25 +377,6 @@ The stack is fixed — do not introduce others:
 - NSubstitute (Application tests only)
 
 Both test projects use `GlobalUsings.cs`, so `Xunit`, `FluentAssertions`, `NSubstitute`, `Microsoft.EntityFrameworkCore`, and the domain/application namespaces are already imported — do not add per-file `using` directives for them.
-
-## Critical Rules
-
-1. Tests MUST be deterministic
-2. Tests MUST NOT depend on Infrastructure
-3. One behavior per test
-4. Tests MUST be readable and intention-revealing
-5. Avoid over-mocking
-6. Prefer Arrange-Act-Assert structure
-7. Cover both success and failure paths
-8. Keep tests fast (< 10ms ideally)
-
-## Common Pitfalls
-
-- Testing EF Core behavior in unit tests
-- Overusing mocks
-- Testing implementation instead of behavior
-- Not testing edge cases
-- Ignoring failure scenarios
 
 ## Example Pattern (AAA)
 

@@ -29,7 +29,7 @@ Once the entity exists, continue with the `create-feature` skill for the use cas
    dotnet ef migrations has-pending-model-changes --project src/{name}.Infrastructure --startup-project src/{name}.Api
    ```
 
-7. **Verify** — launch the `dotnet-test-runner` agent (Agent tool, `subagent_type: dotnet-test-runner`). It runs `dotnet build` (warnings are errors here) and the three xunit.v3 test executables (never `dotnet test`, which does not work in this repo), and reports only failures. Do not run those commands yourself, and do not consider the entity done until that agent comes back clean.
+7. **Verify** — run `bash scripts/verify.sh`. It builds the solution (warnings are errors here) and runs the three xunit.v3 test executables (`dotnet test` does not work in this repo), printing one summary line per project and only the failures. While iterating you can build one project or run one test class with `-class`; the entity is done when the script exits 0.
 
 ## What to write
 
@@ -56,7 +56,7 @@ Once the entity exists, continue with the `create-feature` skill for the use cas
 
 Enums live in their owning aggregate folder, never in `Shared/`. Value objects shared across aggregates go in `Domain/Shared/` with their own `{ValueObject}Errors.cs`.
 
-## Non-negotiable conventions
+## Conventions
 
 - **Private setters always.** `Id` is inherited from `BaseEntity` — never redeclare it.
 - **Static factory `Create(...)` returning `Result<T>`.** Private constructors only. Never throw for an expected failure.

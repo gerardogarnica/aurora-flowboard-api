@@ -63,4 +63,4 @@ Revisa el fichero y corrige sin preguntar:
 - Pide al usuario que lo revise. Si pide cambios, aplícalos y repite el paso 5.
 - Con su aprobación, cambia el encabezado a `**Estado:** Aprobado`. **Aprobar el plan autoriza un commit por tarea durante su ejecución**; nunca push ni PR sin que el usuario lo pida.
 - No hagas commit del plan salvo que el usuario lo pida.
-- Siguiente paso, **solo a petición del usuario**: no invoques `execute-plan` por tu cuenta, porque escribe código y hace commits. Tras la aprobación, ofrécelo y espera su respuesta: "¿Lo ejecuto aquí o prefieres una sesión nueva con `/execute-plan <ruta del plan>`?". Si el plan es largo, recomienda la sesión nueva, que empieza con el contexto limpio.
+- Siguiente paso: `execute-plan` escribe código y hace commits, así que solo la lanza el usuario. Tras la aprobación, dile que escriba `/execute-plan <ruta del plan>`, aquí o en una sesión nueva. Si el plan es largo, recomienda la sesión nueva, que empieza con el contexto limpio.
