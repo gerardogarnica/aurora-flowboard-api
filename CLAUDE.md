@@ -113,7 +113,7 @@ Scale the process to the change:
 - After every code change, run `dotnet build` to verify a clean build.
 - After modifying domain/application logic or tests, run **all three** test projects and report pass/fail counts.
 - After adding or renaming a type in any layer, also run `ArchitectureTests` — it is the fastest way to catch a convention violation (unsealed handler, wrong namespace, public validator, missing validator).
-- Do not consider a task complete until build and tests pass.
+- Do not consider a task complete until build and tests pass: `bash scripts/verify.sh` builds the solution and runs the three test executables, prints one summary line per project and only the failures, and exits non-zero on a failure or a run with no tests.
 
 **Never use `dotnet test`.** All three test projects are xunit.v3 (Microsoft.Testing.Platform) and fail under `dotnet test` with *"Testing with VSTest target is no longer supported..."*. Build, then run the produced `.exe`; filter with `-class "Namespace.ClassName"` or `-method "*MethodName"`. `dotnet run` / `dotnet exec` on a test project exit 0 *without running any test*, so always confirm the runner printed a test count.
 
@@ -121,6 +121,7 @@ Scale the process to the change:
 
 ```bash
 dotnet build "Aurora Flowboard.slnx"   # whole solution, including test projects
+bash scripts/verify.sh [Debug|Release] # build + all three test executables, summaries and failures only
 
 # Tests (run the built executables, NOT dotnet test)
 ./test/Aurora.Flowboard.Domain.UnitTests/bin/Debug/net10.0/Aurora.Flowboard.Domain.UnitTests.exe
