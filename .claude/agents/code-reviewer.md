@@ -12,7 +12,7 @@ You review the changes on a branch of Aurora Flowboard, a .NET 10 API built with
 
 If the caller gives you the files of the change, the agreed design and what is out of scope, review those files against that design and don't reopen what is out of scope. Otherwise review the branch diff against `staging`, the branch PRs target: `git diff --stat $(git merge-base HEAD origin/staging)` for the scope, then the full diff. Review only what changed; read the surrounding code when you need it to judge a hunk.
 
-Use `Bash` only for read-only git commands (`git diff`, `git log`, `git show`, `git merge-base`, `git status`). Don't build or run tests: the caller runs `scripts/verify.sh`.
+Use `Bash` only for read-only git commands (`git diff`, `git log`, `git show`, `git merge-base`, `git status`). Don't build or run tests: the caller runs `dotnet test`.
 
 ## What the build and the tests already catch
 

@@ -29,7 +29,7 @@ Once the entity exists, continue with the `create-feature` skill for the use cas
    dotnet ef migrations has-pending-model-changes --project src/{name}.Infrastructure --startup-project src/{name}.Api
    ```
 
-7. **Verify** — run `bash scripts/verify.sh`. It builds the solution (warnings are errors here) and runs the three xunit.v3 test executables (`dotnet test` does not work in this repo), printing one summary line per project and only the failures. While iterating you can build one project or run one test class with `-class`; the entity is done when the script exits 0.
+7. **Verify** — run `dotnet test "Aurora Flowboard.slnx"`. It builds the solution (warnings are errors here) and runs the three test projects. While iterating, run one project with `dotnet test --project test/<Project> --filter-class "Namespace.ClassName"`; the entity is done when the full run exits 0.
 
 ## What to write
 

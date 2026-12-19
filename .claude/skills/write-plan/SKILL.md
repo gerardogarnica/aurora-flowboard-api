@@ -38,13 +38,13 @@ Crea el plan a partir de `docs/templates/plan.md`, en la misma carpeta que el sp
   - **Ficheros:** rutas exactas a crear, modificar y testear.
   - Pasos de 2 a 5 minutos, en orden de TDD:
     1. el test que falla, con su **código completo**;
-    2. el comando para verlo fallar (`<ejecutable>.exe -class "Namespace.ClassName"`) y el fallo esperado; si es un error de compilación, el stub que hace falta para ver fallar la assertion;
+    2. el comando para verlo fallar (`dotnet test --project test/<Proyecto> --filter-class "Namespace.ClassName"`) y el fallo esperado; si es un error de compilación, el stub que hace falta para ver fallar la assertion;
     3. la implementación, con su **código completo**;
     4. el comando para verlo pasar;
     5. `Commit` con el mensaje exacto (en inglés, imperativo) y los ficheros a añadir.
 - Nada de "añadir validación", "manejar errores" o "similar a la tarea 3": escribe el código. Si una tarea repite un patrón, repite el código.
 - Lo que no tiene proyecto de tests (Api, seeder, `Program.cs`) lleva pasos de verificación manual exactos: SQL, petición HTTP, resultado esperado.
-- Toda tarea que toque código no cubierto por el ejecutable de tests que usa (Api, Infrastructure) incluye antes del commit `dotnet build <ruta del .csproj>`: un `-class` solo compila el proyecto de tests y sus dependencias, y `CLAUDE.md` exige compilar tras cada cambio.
+- Toda tarea que toque código no cubierto por el proyecto de tests que usa (Api, Infrastructure) incluye antes del commit `dotnet build <ruta del .csproj>`: un `dotnet test --project` solo compila el proyecto de tests y sus dependencias, y `CLAUDE.md` exige compilar tras cada cambio.
 - La sección "Verificación final" de la plantilla se completa con lo que aplique al plan.
 
 ## 5. Autorrevisión

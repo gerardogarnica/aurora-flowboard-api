@@ -17,7 +17,7 @@ The domain entity must already exist — if it does not, or a business rule has 
 3. **Write the Application slice** in `src/{name}.Application/{Feature}/{UseCase}/`. Templates: [references/command-slice.md](references/command-slice.md) and [references/query-slice.md](references/query-slice.md).
 4. **Write the endpoint** in `src/{name}.Api/Endpoints/{Feature}/{UseCase}.cs`. Template: [references/endpoint.md](references/endpoint.md).
 5. **Write the tests** — handler tests and validator tests. Use the `unit-testing` skill.
-6. **Verify** — run `bash scripts/verify.sh`. It builds the solution (warnings are errors here) and runs the three xunit.v3 test executables (`dotnet test` does not work in this repo), printing one summary line per project and only the failures. While iterating you can build one project or run one test class with `-class`; the feature is done when the script exits 0.
+6. **Verify** — run `dotnet test "Aurora Flowboard.slnx"`. It builds the solution (warnings are errors here) and runs the three test projects. While iterating, run one project with `dotnet test --project test/<Project> --filter-class "Namespace.ClassName"`; the feature is done when the full run exits 0.
 
 ## Command or query
 

@@ -69,8 +69,8 @@ Objetivo de este paso: terminar con un **encargo** que use el resto de la skill:
 
 ## 5. Verificación
 
-- Build y tests: `bash scripts/verify.sh` (como en `create-feature` y `domain-entity`). Durante los ciclos de TDD puedes ejecutar un solo ejecutable con `-class`, pero la verificación final es la del script.
-- Si el script informa de un fichero bloqueado (`MSB3021`/`MSB3027`), la API está corriendo: pide al usuario que la detenga y vuelve a ejecutarlo.
+- Build y tests: `dotnet test "Aurora Flowboard.slnx"` (como en `create-feature` y `domain-entity`). Durante los ciclos de TDD puedes ejecutar un solo proyecto con `--project` y `--filter-class`, pero la verificación final es la de la solución entera.
+- Si el build falla por un fichero bloqueado (`MSB3021`/`MSB3027`), la API está corriendo: pide al usuario que la detenga y vuelve a ejecutarlo.
 - Si cambió algo del modelo de EF (entidades o configuraciones): `dotnet ef migrations has-pending-model-changes --project src/Aurora.Flowboard.Infrastructure --startup-project src/Aurora.Flowboard.Api`, con el build al día.
 - Lanza el agente `code-reviewer`, pasándole la lista exacta de ficheros del encargo, el diseño acordado y lo que está fuera de alcance, para que no lo vuelvan a discutir. Verifica cada hallazgo antes de aceptarlo, corrige los errores propios y presenta las sugerencias opcionales en una tabla con tu recomendación para que el usuario elija.
 
