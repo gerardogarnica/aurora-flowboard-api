@@ -309,4 +309,6 @@ dotnet build "Aurora Flowboard.slnx"
 
 `dotnet test` does not work on this solution — the .NET 10 SDK dropped the VSTest bridge that Microsoft.Testing.Platform needs here. Run the built test executables directly.
 
+> **Outdated (December 2026):** `global.json` now selects Microsoft.Testing.Platform, so `dotnet test "Aurora Flowboard.slnx"` works and is the verification command. See "Build & Test Verification" in `CLAUDE.md`.
+
 Application unit tests stand at 556 passing before this change.

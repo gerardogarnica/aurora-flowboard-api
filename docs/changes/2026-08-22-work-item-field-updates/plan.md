@@ -21,6 +21,7 @@
   - `./test/Aurora.Flowboard.Domain.UnitTests/bin/Debug/net10.0/Aurora.Flowboard.Domain.UnitTests.exe`
   - `./test/Aurora.Flowboard.Application.UnitTests/bin/Debug/net10.0/Aurora.Flowboard.Application.UnitTests.exe`
   - Filter a single class with `--filter-class "Aurora.Flowboard.Domain.UnitTests.WorkItems.WorkItemTests+UpdateDescription"`.
+  - **Outdated (December 2026):** `global.json` now selects Microsoft.Testing.Platform, so `dotnet test "Aurora Flowboard.slnx"` works and is the verification command. See "Build & Test Verification" in `CLAUDE.md`.
 - `Directory.Build.props` treats **warnings as errors** and enables SonarAnalyzer. An unused `using` or an unused private field fails the build.
 - `Directory.Packages.props` manages all NuGet versions centrally. Never add a `Version` attribute to a `.csproj`.
 - `.editorconfig`: file-scoped namespaces; no `var` for built-in types (`var` is allowed when the type is apparent from the right-hand side); no `this.`; namespace must match folder structure; no magic numbers or strings.

@@ -34,15 +34,15 @@
 - Test: `ruta`
 
 - [ ] Escribir el test que falla
-- [ ] Verlo fallar (`-class "Namespace.ClassName"`)
+- [ ] Verlo fallar (`dotnet test --project test/<Proyecto> --filter-class "Namespace.ClassName"`)
 - [ ] Implementar lo mínimo
 - [ ] Verlo pasar
-- [ ] `dotnet build <ruta del .csproj>` (si la tarea toca Api o Infrastructure, que el `-class` no compila)
+- [ ] `dotnet build <ruta del .csproj>` (si la tarea toca Api o Infrastructure, que el `dotnet test --project` de tests no compila)
 - [ ] Commit: `<mensaje en inglés, imperativo>` con `ruta1`, `ruta2` y este plan (autorizado por la aprobación del plan)
 
 ## Verificación final
 
-- [ ] `dotnet-test-runner` limpio (build + los tres ejecutables de tests)
+- [ ] `dotnet test "Aurora Flowboard.slnx"` limpio (build + los tres proyectos de tests)
 - [ ] `dotnet ef migrations has-pending-model-changes` (si cambió el modelo)
-- [ ] `arch-guard` y `code-reviewer`
+- [ ] `code-reviewer`
 - [ ] Verificación manual:
