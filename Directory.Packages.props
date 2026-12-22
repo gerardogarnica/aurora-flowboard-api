@@ -9,6 +9,8 @@
     <PackageVersion Include="MessagePack" Version="3.1.12" />
     <!-- Microsoft.Bcl.Cryptography: pins the JwtBearer → Microsoft.IdentityModel.Tokens transitive above GHSA-jhxf-6qff-p2jg; remove once IdentityModel references a patched version -->
     <PackageVersion Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
+    <!-- YamlDotNet: pins the Aspire.Hosting → YamlDotNet transitive above GHSA-r5w3-c3gf-w53h; remove once Aspire references a patched version -->
+    <PackageVersion Include="YamlDotNet" Version="18.1.2" />
     <!-- Microsoft -->
     <PackageVersion Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.15" />
     <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="10.0.15" />
