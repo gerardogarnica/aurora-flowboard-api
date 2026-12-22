@@ -16,7 +16,7 @@ Aurora Flowboard is a .NET 10 internal REST API for software project management.
 - OpenTelemetry (tracing, metrics, logging) — no Serilog
 - Swashbuckle (Swagger/OpenAPI)
 - JWT bearer authentication (custom `ITokenProvider`) + RBAC (`Administrator`, `Member`)
-- xUnit v3 + NetArchTest + Shouldly (architecture tests); xUnit v3 + NSubstitute + FluentAssertions (unit tests)
+- xUnit v3 + NetArchTest + Shouldly (architecture tests); xUnit v3 + NSubstitute + AwesomeAssertions (unit tests)
 
 ## Architecture
 
