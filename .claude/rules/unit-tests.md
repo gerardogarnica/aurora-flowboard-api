@@ -6,8 +6,8 @@ paths:
 
 # Unit test conventions
 
-- **Domain tests** assert entity behavior and domain events. Use `BaseTest` helpers. Pattern: `*Data.cs` builders + `*Tests.cs` xUnit facts. Stack: xUnit **v3** + FluentAssertions.
-- **Application tests** test CQRS handler logic with NSubstitute mocks, seeding `DbSet`s with `_dbContext.Seed(...)` (built on `MockDbSetHelper`). Stack: xUnit **v3** + NSubstitute + FluentAssertions.
+- **Domain tests** assert entity behavior and domain events. Use `BaseTest` helpers. Pattern: `*Data.cs` builders + `*Tests.cs` xUnit facts. Stack: xUnit **v3** + AwesomeAssertions.
+- **Application tests** test CQRS handler logic with NSubstitute mocks, seeding `DbSet`s with `_dbContext.Seed(...)` (built on `MockDbSetHelper`). Stack: xUnit **v3** + NSubstitute + AwesomeAssertions.
 
 ## Seed mock `DbSet`s with `_dbContext.Seed(...)`
 

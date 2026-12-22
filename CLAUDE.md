@@ -16,7 +16,7 @@ Aurora Flowboard is a .NET 10 internal REST API for software project management.
 - OpenTelemetry (tracing, metrics, logging) — no Serilog
 - Swashbuckle (Swagger/OpenAPI)
 - JWT bearer authentication (custom `ITokenProvider`) + RBAC (`Administrator`, `Member`)
-- xUnit v3 + NetArchTest + Shouldly (architecture tests); xUnit v3 + NSubstitute + FluentAssertions (unit tests)
+- xUnit v3 + NetArchTest + Shouldly (architecture tests); xUnit v3 + NSubstitute + AwesomeAssertions (unit tests)
 
 ## Architecture
 
@@ -113,20 +113,19 @@ Scale the process to the change:
 - After every code change, run `dotnet build` to verify a clean build.
 - After modifying domain/application logic or tests, run **all three** test projects and report pass/fail counts.
 - After adding or renaming a type in any layer, also run `ArchitectureTests` — it is the fastest way to catch a convention violation (unsealed handler, wrong namespace, public validator, missing validator).
-- Do not consider a task complete until build and tests pass.
+- Do not consider a task complete until `dotnet test "Aurora Flowboard.slnx"` exits 0: it builds the solution and runs the three test projects.
 
-**Never use `dotnet test`.** All three test projects are xunit.v3 (Microsoft.Testing.Platform) and fail under `dotnet test` with *"Testing with VSTest target is no longer supported..."*. Build, then run the produced `.exe`; filter with `-class "Namespace.ClassName"` or `-method "*MethodName"`. `dotnet run` / `dotnet exec` on a test project exit 0 *without running any test*, so always confirm the runner printed a test count.
+The test projects are xunit.v3 on Microsoft.Testing.Platform, which `global.json` selects for `dotnet test`. Exit code 0 means every test passed; 8 means no test ran (a filter that matched nothing). While iterating, run one project with a filter: `dotnet test --project test/<Project> --filter-class "Namespace.ClassName"` or `--filter-method "*.MethodName"`. A build that fails with `MSB3021`/`MSB3027` (file locked) means the API is running: stop it and run again.
 
 ## Commands
 
 ```bash
 dotnet build "Aurora Flowboard.slnx"   # whole solution, including test projects
 
-# Tests (run the built executables, NOT dotnet test)
-./test/Aurora.Flowboard.Domain.UnitTests/bin/Debug/net10.0/Aurora.Flowboard.Domain.UnitTests.exe
-./test/Aurora.Flowboard.Application.UnitTests/bin/Debug/net10.0/Aurora.Flowboard.Application.UnitTests.exe
-./test/Aurora.Flowboard.ArchitectureTests/bin/Debug/net10.0/Aurora.Flowboard.ArchitectureTests.exe
-./test/Aurora.Flowboard.Application.UnitTests/bin/Debug/net10.0/Aurora.Flowboard.Application.UnitTests.exe -class "Aurora.Flowboard.Application.UnitTests.WorkItems.GetWorkItemByCodeHandlerTests"
+# Tests (Microsoft.Testing.Platform, selected in global.json)
+dotnet test "Aurora Flowboard.slnx"    # build + all three test projects
+dotnet test --project test/Aurora.Flowboard.ArchitectureTests
+dotnet test --project test/Aurora.Flowboard.Application.UnitTests --filter-class "Aurora.Flowboard.Application.UnitTests.WorkItems.GetWorkItemByCodeHandlerTests"
 
 dotnet ef migrations add <Name> --project src/Aurora.Flowboard.Infrastructure --startup-project src/Aurora.Flowboard.Api
 dotnet ef database update --project src/Aurora.Flowboard.Infrastructure --startup-project src/Aurora.Flowboard.Api

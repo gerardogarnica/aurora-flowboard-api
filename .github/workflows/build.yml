@@ -40,20 +40,9 @@ jobs:
       - name: Build
         run: dotnet build "Aurora Flowboard.slnx" --configuration Release --no-restore
 
-      - name: Test Domain (Microsoft.Testing.Platform)
-        run: |
-          chmod +x ./test/Aurora.Flowboard.Domain.UnitTests/bin/Release/net10.0/Aurora.Flowboard.Domain.UnitTests
-          ./test/Aurora.Flowboard.Domain.UnitTests/bin/Release/net10.0/Aurora.Flowboard.Domain.UnitTests
-
-      - name: Test Application (Microsoft.Testing.Platform)
-        run: |
-          chmod +x ./test/Aurora.Flowboard.Application.UnitTests/bin/Release/net10.0/Aurora.Flowboard.Application.UnitTests
-          ./test/Aurora.Flowboard.Application.UnitTests/bin/Release/net10.0/Aurora.Flowboard.Application.UnitTests
-
-      - name: Test Architecture (Microsoft.Testing.Platform)
-        run: |
-          chmod +x ./test/Aurora.Flowboard.ArchitectureTests/bin/Release/net10.0/Aurora.Flowboard.ArchitectureTests
-          ./test/Aurora.Flowboard.ArchitectureTests/bin/Release/net10.0/Aurora.Flowboard.ArchitectureTests
+      # global.json selects Microsoft.Testing.Platform, so dotnet test runs the xunit.v3 projects.
+      - name: Test
+        run: dotnet test "Aurora Flowboard.slnx" --configuration Release --no-build
 
   docker-build-push:
     name: Build & Push Docker Image

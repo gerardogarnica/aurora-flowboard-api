@@ -35,7 +35,7 @@ Objetivo de este paso: terminar con un **encargo** que use el resto de la skill:
 6. **Retomar:** busca en `docs/changes/*/` documentos cuyo `**Tickets:**` incluya estos IDs. Si existen, no empieces de cero; dile al usuario dónde se quedó y sigue desde ahí:
    - spec en `Borrador` → retoma la skill `spec` en su revisión;
    - spec `Aprobado` sin plan, o plan en `Borrador` → `write-plan`;
-   - plan `Aprobado` con tareas sin marcar → ofrece `execute-plan` (paso 4);
+   - plan `Aprobado` con tareas sin marcar → paso 4 (el usuario lanza `/execute-plan`);
    - plan `Aprobado` con todas las tareas marcadas → paso 6.
 
 ## 2. Rama
@@ -59,7 +59,7 @@ Objetivo de este paso: terminar con un **encargo** que use el resto de la skill:
 
 ## 4. Implementación con TDD
 
-- **Si hay un plan aprobado** (encargo arquitectónico), ejecútalo con la skill `execute-plan` cuando el usuario lo pida (`write-plan` se lo ofrece al aprobarse el plan, aquí o en una sesión nueva). `execute-plan` ya incluye el TDD y la verificación de los pasos 4 y 5, y continúa en el paso 6. El resto de este paso y el paso 5 son para los encargos acotados.
+- **Si hay un plan aprobado** (encargo arquitectónico), pide al usuario que escriba `/execute-plan <ruta del plan>`, aquí o en una sesión nueva: esa skill solo la puede lanzar el usuario. `execute-plan` ya incluye el TDD y la verificación de los pasos 4 y 5, y continúa en el paso 6. El resto de este paso y el paso 5 son para los encargos acotados.
 - Test primero, verlo fallar, código mínimo y verlo pasar. Orden habitual: dominio → application → infraestructura → API → docs.
 - Aquí manda el TDD aunque `create-feature` ponga los tests al final de su flujo: escribe primero los tests de cada pieza y después la pieza.
 - En C#, un test que llama a una API inexistente no compila; ese error de compilación cuenta como RED. Para ver fallar las **assertions**, añade antes la firma con un stub sin comportamiento y después implementa.
@@ -69,10 +69,10 @@ Objetivo de este paso: terminar con un **encargo** que use el resto de la skill:
 
 ## 5. Verificación
 
-- Build y tests: lanza el agente `dotnet-test-runner` (como en `create-feature` y `domain-entity`). Durante los ciclos de TDD puedes ejecutar tú un solo ejecutable con `-class`, pero la verificación final es la del agente.
-- Si el agente informa de un fichero bloqueado (`MSB3021`/`MSB3027`, "locked by Microsoft Visual Studio / Aurora.Flowboard.Api"), la API está corriendo: pide al usuario que la detenga y vuelve a lanzarlo.
+- Build y tests: `dotnet test "Aurora Flowboard.slnx"` (como en `create-feature` y `domain-entity`). Durante los ciclos de TDD puedes ejecutar un solo proyecto con `--project` y `--filter-class`, pero la verificación final es la de la solución entera.
+- Si el build falla por un fichero bloqueado (`MSB3021`/`MSB3027`), la API está corriendo: pide al usuario que la detenga y vuelve a ejecutarlo.
 - Si cambió algo del modelo de EF (entidades o configuraciones): `dotnet ef migrations has-pending-model-changes --project src/Aurora.Flowboard.Infrastructure --startup-project src/Aurora.Flowboard.Api`, con el build al día.
-- Lanza `arch-guard` y `code-reviewer` **en paralelo**, pasándoles la lista exacta de ficheros del encargo, el diseño acordado y lo que está fuera de alcance, para que no lo vuelvan a discutir. Verifica cada hallazgo antes de aceptarlo, corrige los errores propios y presenta las sugerencias opcionales en una tabla con tu recomendación para que el usuario elija.
+- Lanza el agente `code-reviewer`, pasándole la lista exacta de ficheros del encargo, el diseño acordado y lo que está fuera de alcance, para que no lo vuelvan a discutir. Verifica cada hallazgo antes de aceptarlo, corrige los errores propios y presenta las sugerencias opcionales en una tabla con tu recomendación para que el usuario elija.
 
 ## 6. Cierre
 

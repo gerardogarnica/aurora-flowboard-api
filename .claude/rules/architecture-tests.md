@@ -6,7 +6,7 @@ paths:
 
 # Architecture test conventions
 
-Stack: xUnit **v3** + NetArchTest.Rules + Shouldly (**not** FluentAssertions — that stays in the two unit test projects). One file per layer: `DomainLayerTests`, `ApplicationLayerTests`, `ApiLayerTests`, plus `LayerDependencyTests` for the inter-assembly rules. The project references only `Aurora.Flowboard.Api`; `BaseTest` exposes the four assemblies.
+Stack: xUnit **v3** + NetArchTest.Rules + Shouldly (**not** AwesomeAssertions — that stays in the two unit test projects). One file per layer: `DomainLayerTests`, `ApplicationLayerTests`, `ApiLayerTests`, plus `LayerDependencyTests` for the inter-assembly rules. The project references only `Aurora.Flowboard.Api`; `BaseTest` exposes the four assemblies.
 
 - **`.Or()` starts a new predicate sequence.** A later `.And()` applies only to the *last* sequence, so `.ImplementInterface(A).Or().ImplementInterface(B).And().AreNotAbstract()` leaves branch A unfiltered. Write one test per interface instead of chaining with `.Or()`; that is why `Command*`/`CommandHandler*` tests come in `X` / `XWithResponse` pairs.
 - **Never use `.BeImmutable()` on records.** `init` accessors compile to non-readonly backing fields, so every record is reported as mutable. Detect a record by the synthesized `<Clone>$` method instead.

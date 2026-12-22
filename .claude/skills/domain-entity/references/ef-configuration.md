@@ -4,11 +4,11 @@ Maps domain entities to tables with the Fluent API, keeping the Domain layer per
 
 ## Core principles
 
-1. Domain MUST remain persistence-ignorant
-2. All mappings MUST be explicit (no reliance on implicit conventions)
-3. One configuration per entity
-4. Fluent API only — no data annotations
-5. Configurations MUST be deterministic and version-safe
+1. The Domain stays persistence-ignorant: no EF attributes on entities.
+2. Every mapping is explicit; don't rely on implicit EF conventions.
+3. One configuration per entity.
+4. Fluent API only, no data annotations.
+5. Configurations are deterministic, so the same model always produces the same migration.
 
 ## Location
 
@@ -35,11 +35,11 @@ Two settings apply to every configuration, so do not restate them per entity:
 
 ## Properties
 
-- All properties MUST be configured explicitly
-- String properties MUST have `HasMaxLength()`
-- Required properties MUST have `IsRequired()`; optional ones MUST NOT
-- Decimal properties MUST have `HasPrecision()`
-- Foreign keys and relationships MUST be configured explicitly
+- Configure every property explicitly.
+- Give string properties `HasMaxLength()`.
+- Mark required properties `IsRequired()`, and leave it off optional ones.
+- Give decimal properties `HasPrecision()`.
+- Configure foreign keys and relationships explicitly.
 
 Reuse the domain constant for lengths — never a literal. The entity or value object declares `public const int MaxNameLength`, and the configuration points at it, so the invariant and the column can never drift apart:
 
@@ -98,7 +98,7 @@ private readonly List<ProjectMember> _members = [];
 public IReadOnlyCollection<ProjectMember> Members => _members.AsReadOnly();
 ```
 
-EF Core cannot write through `AsReadOnly()`, so **every** such navigation MUST declare its backing field. Omitting this is the single most common mapping failure in this codebase — the collection silently fails to materialize:
+EF Core cannot write through `AsReadOnly()`, so every such navigation declares its backing field. Omitting this is the single most common mapping failure in this codebase — the collection silently fails to materialize:
 
 ```csharp
 builder.HasMany(x => x.Members)
@@ -269,20 +269,9 @@ internal sealed class ProjectConfiguration : IEntityTypeConfiguration<Project>
 
 Note the shape: domain constants for every length, the creator FK as `Restrict` and the child collection as `Cascade`, and a `Navigation(...).HasField(...)` for each private collection.
 
-## Critical rules
-
-1. Domain entities MUST NOT contain EF attributes
-2. All configurations MUST be explicit
-3. No business logic inside configurations
-4. All relationships MUST be defined explicitly
-5. Every private collection navigation MUST declare `HasField` + `PropertyAccessMode.Field`
-6. String lengths MUST come from a domain constant, not a literal
-7. Always define constraints and indexes
-8. Avoid implicit cascade deletes unless intentional
-9. Value objects as owned types
-
 ## Anti-patterns
 
+❌ Business logic inside a configuration
 ❌ Using data annotations in domain entities
 ❌ Relying on EF Core conventions implicitly
 ❌ Mapping a private collection without `Navigation(...).HasField(...)`
