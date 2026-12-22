@@ -50,7 +50,7 @@ global using Aurora.Flowboard.Domain.Shared;
 global using Aurora.Flowboard.Domain.TemplateFlows;
 global using Aurora.Flowboard.Domain.Users;
 global using Aurora.Flowboard.Domain.WorkItems;
-global using FluentAssertions;
+global using AwesomeAssertions;
 global using Microsoft.EntityFrameworkCore;
 global using NSubstitute;
 global using Xunit;

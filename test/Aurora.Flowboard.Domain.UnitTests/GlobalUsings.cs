@@ -17,5 +17,5 @@ global using Aurora.Flowboard.Domain.Users;
 global using Aurora.Flowboard.Domain.Users.Events;
 global using Aurora.Flowboard.Domain.WorkItems;
 global using Aurora.Flowboard.Domain.WorkItems.Events;
-global using FluentAssertions;
+global using AwesomeAssertions;
 global using Xunit;

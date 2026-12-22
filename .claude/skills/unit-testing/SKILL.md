@@ -1,6 +1,6 @@
 ---
 name: unit-testing
-description: Generates unit tests for the Domain and Application layers with xUnit v3, NSubstitute, and FluentAssertions — entity invariants, domain events, CQRS handlers, and FluentValidation validators. Use when the user asks to write, fix, or extend tests, wants coverage for a new entity/handler/validator, reports a failing test, or after adding domain or application logic that needs regression coverage.
+description: Generates unit tests for the Domain and Application layers with xUnit v3, NSubstitute, and AwesomeAssertions — entity invariants, domain events, CQRS handlers, and FluentValidation validators. Use when the user asks to write, fix, or extend tests, wants coverage for a new entity/handler/validator, reports a failing test, or after adding domain or application logic that needs regression coverage.
 argument-hint: <what to test, e.g. "ArchiveProjectHandler" or "the Project status transitions">
 ---
 
@@ -373,10 +373,10 @@ Domain factory methods take the timestamp as a parameter, so Domain tests stay d
 
 The stack is fixed — do not introduce others:
 - xUnit v3
-- FluentAssertions
+- AwesomeAssertions
 - NSubstitute (Application tests only)
 
-Both test projects use `GlobalUsings.cs`, so `Xunit`, `FluentAssertions`, `NSubstitute`, `Microsoft.EntityFrameworkCore`, and the domain/application namespaces are already imported — do not add per-file `using` directives for them.
+Both test projects use `GlobalUsings.cs`, so `Xunit`, `AwesomeAssertions`, `NSubstitute`, `Microsoft.EntityFrameworkCore`, and the domain/application namespaces are already imported — do not add per-file `using` directives for them.
 
 ## Example Pattern (AAA)
 
